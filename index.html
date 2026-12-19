@@ -1,4 +1,4 @@
-<!-- VibeCodingArt | Category: Portfolio / Monochrome ASCII Art | Prompt: "Upgraded luxury monochrome ASCII portfolio for Yanis with JetBrains Mono & Space Grotesk typography, Corner HUD, and cinematic ASCII decode intro" -->
+<!-- VibeCodingArt | Category: Portfolio / Apple Dark Pro ASCII | Prompt: "Apple-inspired Dark Pro Liquid Glass portfolio for Yanis featuring color-graded Midnight Sapphire & Electric Cyan 100x55 ASCII art, semantic status colors, and cinematic decode intro" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,22 +10,49 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-pitch: #000000;
-    --glass: rgba(8, 8, 12, 0.76);
-    --glass-hud: rgba(8, 8, 12, 0.56);
-    --glass-card: rgba(15, 15, 22, 0.64);
-    --text-primary: #f5f5f7;
-    --text-secondary: #c8c8d4;
-    --text-muted: #8e8e9a;
-    --text-dim: #4c4c58;
-    --border: rgba(245, 245, 247, 0.14);
-    --border-strong: rgba(245, 245, 247, 0.42);
-    --glow: 0 0 10px rgba(245, 245, 247, 0.48);
-    --glow-soft: 0 0 16px rgba(245, 245, 247, 0.22);
+    /* Content Layer — Apple Dark Mode Base & Elevated Opaque Surfaces */
+    --bg-base: #05070e;
+    --surface-elevated: #111522;
+    --surface-tertiary: #181e30;
+    --surface-console: #0b0e18;
+
+    /* Functional Layer — Apple Liquid Glass */
+    --glass-bar: rgba(10, 14, 26, 0.62);
+    --glass-hud: rgba(12, 17, 30, 0.56);
+    --glass-modal: rgba(11, 15, 26, 0.82);
+    --glass-blur: blur(24px) saturate(1.45);
+    --glass-blur-soft: blur(18px) saturate(1.35);
+
+    /* Typography & Contrast-Verified Text Hierarchy */
+    --text-primary: #f5f7fa;     /* 18.9:1 on #05070e, 16.9:1 on #111522 */
+    --text-secondary: #bcc6dc;   /* 10.8:1 on #111522 */
+    --text-muted: #8e9bb5;       /*  6.5:1 on #111522 */
+    --text-dim: #5d6a85;         /*  3.3:1 subtle glyphs / dividers */
+
+    /* Semantic Apple Dark Pro Palette (One Color = One Meaning) */
+    --accent: #0a84ff;           /* Primary action, active selection, focus ring */
+    --accent-hover: #3399ff;
+    --accent-cyan: #64d2ff;      /* Interactive links, highlights, ASCII sheen */
+    --accent-indigo: #7d7aff;    /* Subtle secondary atmospheric depth */
+    --status-online: #30d158;    /* Exclusively live availability & success */
+
+    /* Borders & Specular Highlights */
+    --border: rgba(164, 198, 255, 0.15);
+    --border-strong: rgba(100, 210, 255, 0.42);
+    --specular: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+    --glow-cyan: 0 0 14px rgba(100, 210, 255, 0.34);
+    --glow-blue: 0 0 24px rgba(10, 132, 255, 0.32);
+    --glow-green: 0 0 10px rgba(48, 209, 88, 0.55);
+
+    /* Geometry & Type */
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --radius-pill: 999px;
     --font-mono: 'JetBrains Mono', Consolas, Monaco, 'Courier New', monospace;
-    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    --top-h: 52px;
-    --bot-h: 42px;
+    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --top-h: 56px;
+    --bot-h: 44px;
   }
 
   *, *::before, *::after {
@@ -38,7 +65,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: var(--bg-pitch);
+    background: var(--bg-base);
     color: var(--text-primary);
     font-family: var(--font-mono);
     font-size: 13.5px;
@@ -49,15 +76,25 @@
   }
 
   ::selection {
-    background: var(--text-primary);
-    color: var(--bg-pitch);
+    background: var(--accent);
+    color: #ffffff;
   }
 
-  /* ─── FULL-VIEWPORT 3D PARALLAX ASCII MATRIX STAGE ─── */
+  /* Accessible Keyboard Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ─── CONTENT LAYER: MIDNIGHT ATMOSPHERE + 3D PARALLAX ASCII MATRIX ─── */
   #stage {
     position: fixed;
     inset: 0;
-    background: var(--bg-pitch);
+    background:
+      radial-gradient(ellipse 68% 58% at 50% 48%, rgba(16, 44, 96, 0.36) 0%, rgba(10, 22, 52, 0.16) 46%, rgba(5, 7, 14, 0) 78%),
+      radial-gradient(circle at 22% 24%, rgba(94, 92, 230, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 78% 76%, rgba(10, 132, 255, 0.12) 0%, transparent 48%),
+      var(--bg-base);
     perspective: 1200px;
     overflow: hidden;
     z-index: 0;
@@ -81,11 +118,11 @@
   }
 
   body.modal-open #ascii-stage-canvas {
-    opacity: 0.36;
-    filter: blur(1.8px);
+    opacity: 0.42;
+    filter: blur(2px) saturate(1.15);
   }
 
-  /* Gentle edge vignette */
+  /* Soft atmospheric edge vignette */
   #vignette {
     position: fixed;
     inset: 0;
@@ -93,13 +130,13 @@
     z-index: 2;
     background: radial-gradient(
       ellipse at center,
-      rgba(0, 0, 0, 0) 44%,
-      rgba(0, 0, 0, 0.38) 76%,
-      rgba(0, 0, 0, 0.88) 100%
+      rgba(5, 7, 14, 0) 44%,
+      rgba(5, 7, 14, 0.34) 76%,
+      rgba(3, 5, 11, 0.84) 100%
     );
   }
 
-  /* Optional CRT scanlines overlay */
+  /* Optional subtle CRT scanlines overlay */
   body.crt-enabled::after {
     content: '';
     position: fixed;
@@ -108,18 +145,18 @@
       to bottom,
       transparent 0px,
       transparent 1px,
-      rgba(0, 0, 0, 0.14) 2px,
-      rgba(255, 255, 255, 0.012) 3px
+      rgba(0, 0, 0, 0.12) 2px,
+      rgba(100, 210, 255, 0.012) 3px
     );
     pointer-events: none;
     z-index: 9999;
   }
 
-  /* Intro boot fade-in for UI chrome */
+  /* Intro fade-in for floating Liquid Glass chrome */
   .chrome-reveal {
     opacity: 0;
     transform: translateY(8px);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body.ui-ready .chrome-reveal {
@@ -127,7 +164,7 @@
     transform: translateY(0);
   }
 
-  /* ─── CINEMATIC BOOT BANNER (DURING 1.8S DECODE) ─── */
+  /* ─── CINEMATIC BOOT BANNER ─── */
   #boot-banner {
     position: fixed;
     left: 50%;
@@ -135,12 +172,16 @@
     transform: translateX(-50%);
     z-index: 50;
     font-size: 11px;
-    letter-spacing: 0.22em;
-    color: var(--text-primary);
-    text-shadow: var(--glow-soft);
-    background: rgba(0, 0, 0, 0.72);
-    border: 1px solid var(--border);
-    padding: 6px 14px;
+    letter-spacing: 0.2em;
+    color: var(--accent-cyan);
+    text-shadow: var(--glow-cyan);
+    background: var(--glass-hud);
+    backdrop-filter: var(--glass-blur-soft);
+    -webkit-backdrop-filter: var(--glass-blur-soft);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--specular);
+    padding: 7px 18px;
     pointer-events: none;
     white-space: nowrap;
     transition: opacity 0.4s ease, transform 0.4s ease;
@@ -151,7 +192,7 @@
     transform: translate(-50%, 6px);
   }
 
-  /* ─── TOP NAVIGATION BAR ─── */
+  /* ─── TOP NAVIGATION BAR (LIQUID GLASS) ─── */
   .top-bar {
     position: fixed;
     top: 0;
@@ -163,10 +204,11 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 24px;
-    background: rgba(0, 0, 0, 0.66);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--glass-bar);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid var(--border);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
   }
 
   .brand {
@@ -176,102 +218,105 @@
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
+    border-radius: 8px;
+    padding: 4px 6px;
+    margin-left: -6px;
   }
 
   .brand .glyph {
-    color: var(--text-dim);
+    color: var(--accent-cyan);
     font-size: 12px;
+    opacity: 0.85;
   }
 
   .brand .name {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 16px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     color: var(--text-primary);
-    text-shadow: var(--glow-soft);
   }
 
   .brand .role {
     color: var(--text-muted);
     font-size: 11px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
   }
 
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(164, 198, 255, 0.12);
+    border-radius: var(--radius-pill);
+    padding: 3px;
   }
 
   .nav-btn {
     background: transparent;
     border: 1px solid transparent;
+    border-radius: var(--radius-pill);
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 11.5px;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    padding: 6px 11px;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    min-height: 30px;
     cursor: pointer;
-    transition: color 0.18s ease, text-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     white-space: nowrap;
-  }
-
-  .nav-btn::before {
-    content: '[';
-    opacity: 0;
-    margin-right: 4px;
-    transition: opacity 0.18s ease;
-  }
-
-  .nav-btn::after {
-    content: ']';
-    opacity: 0;
-    margin-left: 4px;
-    transition: opacity 0.18s ease;
   }
 
   .nav-btn:hover {
     color: var(--text-primary);
-    text-shadow: var(--glow-soft);
+    background: rgba(255, 255, 255, 0.06);
   }
-
-  .nav-btn:hover::before,
-  .nav-btn:hover::after { opacity: 0.45; }
 
   .nav-btn.active {
-    color: var(--text-primary);
-    text-shadow: var(--glow);
-    background: rgba(245, 245, 247, 0.06);
+    color: #ffffff;
+    background: rgba(10, 132, 255, 0.24);
+    border-color: rgba(100, 210, 255, 0.36);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 14px rgba(10, 132, 255, 0.22);
   }
-
-  .nav-btn.active::before,
-  .nav-btn.active::after { opacity: 1; }
 
   .top-meta {
     display: flex;
     align-items: center;
     gap: 14px;
     font-size: 11px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     color: var(--text-muted);
     white-space: nowrap;
   }
 
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    background: rgba(48, 209, 88, 0.1);
+    border: 1px solid rgba(48, 209, 88, 0.28);
+    border-radius: var(--radius-pill);
+    padding: 3px 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+  }
+
   .status-dot {
     display: inline-block;
-    color: var(--text-primary);
-    text-shadow: var(--glow);
-    animation: pulse-soft 2.6s ease-in-out infinite;
+    color: var(--status-online);
+    text-shadow: var(--glow-green);
+    animation: pulse-soft 2.4s ease-in-out infinite;
   }
 
   @keyframes pulse-soft {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
+    50% { opacity: 0.4; }
   }
 
-  /* ─── HERO CORNER HUD (FRAMES CENTER ASCII WITHOUT OBSCURING IT) ─── */
+  /* ─── HERO CORNER HUD (FLOATING LIQUID GLASS LAYER) ─── */
   .hero-hud {
     position: fixed;
     inset: var(--top-h) 0 var(--bot-h) 0;
@@ -291,23 +336,23 @@
     pointer-events: auto;
   }
 
-  /* Top-Left Identity Plaque */
   .hud-tl {
     top: 22px;
     left: 24px;
-    max-width: 290px;
-    padding: 14px 16px;
+    max-width: 300px;
+    padding: 15px 18px;
     background: var(--glass-hud);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    box-shadow: var(--specular), 0 12px 34px rgba(0, 0, 0, 0.42);
   }
 
   .hud-kicker {
     font-size: 10px;
-    letter-spacing: 0.18em;
-    color: var(--text-muted);
+    letter-spacing: 0.16em;
+    color: var(--accent-cyan);
     margin-bottom: 6px;
     display: flex;
     align-items: center;
@@ -321,143 +366,154 @@
 
   .hud-heading {
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     line-height: 1.1;
     color: var(--text-primary);
-    text-shadow: var(--glow-soft);
     margin-bottom: 6px;
   }
 
   .hud-sub {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--text-secondary);
-    line-height: 1.55;
+    line-height: 1.56;
   }
 
-  /* Top-Right Live Telemetry Card */
   .hud-tr {
     top: 22px;
     right: 24px;
-    padding: 12px 15px;
+    padding: 13px 16px;
     background: var(--glass-hud);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--border);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
+    border-radius: var(--radius-md);
+    box-shadow: var(--specular), 0 12px 34px rgba(0, 0, 0, 0.42);
+    font-size: 11px;
+    letter-spacing: 0.06em;
     color: var(--text-muted);
-    min-width: 205px;
+    min-width: 215px;
   }
 
   .hud-tr-row {
     display: flex;
     justify-content: space-between;
-    gap: 14px;
-    padding: 2px 0;
+    gap: 16px;
+    padding: 2.5px 0;
   }
 
   .hud-tr-row .k { color: var(--text-dim); }
-  .hud-tr-row .v { color: var(--text-primary); }
+  .hud-tr-row .v { color: var(--text-primary); font-weight: 500; }
+  .hud-tr-row .v.accent { color: var(--accent-cyan); }
+  .hud-tr-row .v.online { color: var(--status-online); }
 
-  /* Bottom-Left Action Bar */
+  /* Bottom-Left Action Bar — One Prominent Apple-Blue Primary Action */
   .hud-bl {
     bottom: 22px;
     left: 24px;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 9px;
   }
 
   .hud-btn-primary {
     font-family: var(--font-display);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    padding: 9px 16px;
-    background: var(--text-primary);
-    color: var(--bg-pitch);
-    border: 1px solid var(--text-primary);
+    letter-spacing: 0.03em;
+    padding: 10px 18px;
+    min-height: 38px;
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid rgba(100, 210, 255, 0.35);
+    border-radius: var(--radius-pill);
     cursor: pointer;
     transition: all 0.18s ease;
-    box-shadow: 0 0 22px rgba(245, 245, 247, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--glow-blue);
   }
 
   .hud-btn-primary:hover {
-    background: #ffffff;
-    box-shadow: 0 0 28px rgba(255, 255, 255, 0.34);
+    background: var(--accent-hover);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 30px rgba(10, 132, 255, 0.5);
     transform: translateY(-1px);
   }
 
   .hud-btn-ghost {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 500;
-    letter-spacing: 0.1em;
-    padding: 9px 13px;
+    letter-spacing: 0.08em;
+    padding: 9px 14px;
+    min-height: 38px;
     background: var(--glass-hud);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     color: var(--text-primary);
     border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--specular);
     cursor: pointer;
     transition: all 0.18s ease;
   }
 
   .hud-btn-ghost:hover {
     border-color: var(--border-strong);
-    background: rgba(245, 245, 247, 0.08);
-    text-shadow: var(--glow-soft);
+    background: rgba(100, 210, 255, 0.1);
+    color: #ffffff;
     transform: translateY(-1px);
   }
 
-  /* Bottom-Right Quick Links & Hint */
   .hud-br {
     bottom: 22px;
     right: 24px;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 7px;
+    gap: 8px;
   }
 
   .hud-quick-links {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
 
   .hud-link {
     font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
     text-decoration: none;
-    padding: 5px 9px;
+    padding: 6px 12px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
     background: var(--glass-hud);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--specular);
     transition: all 0.18s ease;
     cursor: pointer;
     font-family: var(--font-mono);
   }
 
   .hud-link:hover {
-    color: var(--text-primary);
+    color: var(--accent-cyan);
     border-color: var(--border-strong);
-    text-shadow: var(--glow-soft);
+    background: rgba(100, 210, 255, 0.08);
   }
 
   .hud-micro-hint {
     font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    opacity: 0.78;
   }
 
-  /* ─── BOTTOM TERMINAL STATUS BAR ─── */
+  /* ─── BOTTOM TERMINAL STATUS BAR (LIQUID GLASS) ─── */
   .status-bar {
     position: fixed;
     bottom: 0;
@@ -469,9 +525,9 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 22px;
-    background: rgba(0, 0, 0, 0.76);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--glass-bar);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border-top: 1px solid var(--border);
     font-size: 11.5px;
     gap: 12px;
@@ -486,13 +542,20 @@
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
-    transition: color 0.18s ease;
+    padding: 4px 8px;
+    margin-left: -8px;
+    border-radius: 8px;
+    transition: color 0.18s ease, background 0.18s ease;
   }
 
-  .status-prompt:hover { color: var(--text-primary); }
-  .status-prompt .user { color: var(--text-primary); font-weight: 500; }
+  .status-prompt:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .status-prompt .user { color: var(--accent-cyan); font-weight: 500; }
   .status-prompt .cmd-live {
-    color: var(--text-muted);
+    color: var(--text-secondary);
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -501,8 +564,9 @@
     display: inline-block;
     width: 7px;
     height: 13px;
-    background: var(--text-primary);
-    box-shadow: var(--glow);
+    border-radius: 1.5px;
+    background: var(--accent-cyan);
+    box-shadow: var(--glow-cyan);
     vertical-align: middle;
     animation: blink 1.05s steps(1, end) infinite;
   }
@@ -529,13 +593,15 @@
   }
 
   .util-btn {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 10.5px;
     letter-spacing: 0.08em;
-    padding: 3px 8px;
+    padding: 4px 11px;
+    min-height: 26px;
     cursor: pointer;
     transition: all 0.18s ease;
     white-space: nowrap;
@@ -544,16 +610,15 @@
   .util-btn:hover {
     color: var(--text-primary);
     border-color: var(--border-strong);
-    text-shadow: var(--glow-soft);
-    background: rgba(245, 245, 247, 0.06);
+    background: rgba(100, 210, 255, 0.1);
   }
 
   .util-btn.active-toggle {
-    color: var(--text-primary);
-    border-color: rgba(245, 245, 247, 0.34);
+    color: var(--accent-cyan);
+    border-color: rgba(100, 210, 255, 0.36);
   }
 
-  /* ─── TERMINAL OVERLAY MODAL ─── */
+  /* ─── TERMINAL OVERLAY SHEET (LIQUID GLASS FRAME + OPAQUE ELEVATED CONTENT) ─── */
   #modal-backdrop {
     position: fixed;
     inset: var(--top-h) 0 var(--bot-h) 0;
@@ -562,7 +627,7 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(0, 0, 0, 0.36);
+    background: rgba(3, 5, 11, 0.44);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.24s ease;
@@ -574,14 +639,17 @@
   }
 
   #terminal-window {
-    width: min(900px, 100%);
+    width: min(920px, 100%);
     max-height: 100%;
     display: flex;
     flex-direction: column;
-    background: var(--glass);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    background: var(--glass-modal);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.82), var(--specular), 0 0 1px rgba(100, 210, 255, 0.25);
     transform: translateY(12px) scale(0.985);
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     user-select: text;
@@ -595,93 +663,86 @@
   .term-frame-bottom {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 9px 14px;
+    gap: 10px;
+    padding: 11px 16px;
     font-size: 11.5px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     color: var(--text-muted);
-    background: rgba(4, 4, 8, 0.72);
+    background: rgba(8, 11, 20, 0.78);
     flex-shrink: 0;
     user-select: none;
   }
 
   .term-frame-top {
-    border-top: 1px solid var(--border);
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid rgba(245, 245, 247, 0.1);
+    border-bottom: 1px solid var(--border);
   }
 
   .term-frame-bottom {
-    border-bottom: 1px solid var(--border);
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    border-top: 1px solid rgba(245, 245, 247, 0.1);
+    border-top: 1px solid var(--border);
     font-size: 10.5px;
-    padding: 6px 14px;
+    padding: 8px 16px;
   }
 
-  .frame-corner { color: var(--text-primary); opacity: 0.72; flex-shrink: 0; }
+  .frame-corner { color: var(--accent-cyan); opacity: 0.72; flex-shrink: 0; }
 
   .frame-line {
     flex: 1;
     height: 1px;
-    background: linear-gradient(90deg, rgba(245, 245, 247, 0.22), rgba(245, 245, 247, 0.06), rgba(245, 245, 247, 0.22));
+    background: linear-gradient(90deg, rgba(100, 210, 255, 0.28), rgba(164, 198, 255, 0.06), rgba(100, 210, 255, 0.22));
     min-width: 12px;
   }
 
-  .term-title { color: var(--text-primary); font-weight: 500; text-shadow: var(--glow-soft); white-space: nowrap; }
+  .term-title { color: var(--text-primary); font-weight: 500; white-space: nowrap; }
 
   .term-close {
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.08em;
-    padding: 2px 8px;
+    letter-spacing: 0.06em;
+    padding: 4px 11px;
+    min-height: 26px;
     cursor: pointer;
     transition: all 0.16s ease;
     white-space: nowrap;
   }
 
   .term-close:hover {
-    color: var(--text-primary);
+    color: #ffffff;
     border-color: var(--border-strong);
-    text-shadow: var(--glow);
-    background: rgba(245, 245, 247, 0.08);
+    background: rgba(100, 210, 255, 0.14);
   }
 
   .term-body {
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
     padding: 22px 26px 26px;
     overflow-y: auto;
     overflow-x: hidden;
     flex: 1;
     scrollbar-width: thin;
-    scrollbar-color: rgba(245, 245, 247, 0.26) transparent;
+    scrollbar-color: rgba(100, 210, 255, 0.28) transparent;
   }
 
   .term-body::-webkit-scrollbar { width: 6px; }
   .term-body::-webkit-scrollbar-track { background: transparent; }
-  .term-body::-webkit-scrollbar-thumb { background: rgba(245, 245, 247, 0.2); }
-  .term-body::-webkit-scrollbar-thumb:hover { background: rgba(245, 245, 247, 0.42); }
+  .term-body::-webkit-scrollbar-thumb { background: rgba(100, 210, 255, 0.24); border-radius: 3px; }
+  .term-body::-webkit-scrollbar-thumb:hover { background: rgba(100, 210, 255, 0.45); }
 
   .cmd-line {
     font-size: 12px;
     color: var(--text-muted);
     margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px dashed rgba(245, 245, 247, 0.14);
+    padding-bottom: 11px;
+    border-bottom: 1px dashed rgba(164, 198, 255, 0.16);
     display: flex;
     align-items: center;
     gap: 8px;
     min-height: 28px;
   }
 
-  .cmd-line .prompt-prefix { color: var(--text-primary); opacity: 0.8; }
-  .cmd-line .typed-text { color: var(--text-primary); text-shadow: var(--glow-soft); }
+  .cmd-line .prompt-prefix { color: var(--accent-cyan); font-weight: 600; }
+  .cmd-line .typed-text { color: var(--text-primary); }
 
   .reveal-item {
     opacity: 0;
@@ -695,8 +756,8 @@
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.16em;
-    color: var(--text-muted);
-    margin: 20px 0 11px;
+    color: var(--accent-cyan);
+    margin: 22px 0 12px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -707,10 +768,10 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: rgba(245, 245, 247, 0.12);
+    background: rgba(164, 198, 255, 0.14);
   }
 
-  /* ─── ABOUT SECTION ─── */
+  /* ─── ABOUT SECTION (OPAQUE ELEVATED CARDS — NO GLASS ON GLASS) ─── */
   .about-hero {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -721,57 +782,59 @@
 
   .about-name {
     font-family: var(--font-display);
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     line-height: 1.1;
     color: var(--text-primary);
-    text-shadow: var(--glow-soft);
     margin-bottom: 6px;
   }
 
   .about-role {
     font-size: 11.5px;
-    letter-spacing: 0.14em;
-    color: var(--text-muted);
+    letter-spacing: 0.13em;
+    color: var(--accent-cyan);
     margin-bottom: 14px;
   }
 
   .about-bio {
     color: var(--text-secondary);
-    font-size: 13px;
-    line-height: 1.74;
+    font-size: 13.5px;
+    line-height: 1.72;
     max-width: 60ch;
   }
 
   .about-badge-box {
     border: 1px solid var(--border);
-    background: var(--glass-card);
-    padding: 12px 15px;
-    font-size: 11px;
-    line-height: 1.68;
+    border-radius: var(--radius-sm);
+    background: var(--surface-elevated);
+    padding: 13px 16px;
+    font-size: 11.5px;
+    line-height: 1.7;
     color: var(--text-muted);
     white-space: pre;
   }
 
   .about-badge-box .val { color: var(--text-primary); }
+  .about-badge-box .val-green { color: var(--status-online); }
 
   .focus-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
+    gap: 12px;
   }
 
   .focus-item {
     border: 1px solid var(--border);
-    background: var(--glass-card);
-    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-elevated);
+    padding: 14px 16px;
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
   }
 
   .focus-item:hover {
     border-color: var(--border-strong);
-    background: rgba(245, 245, 247, 0.055);
+    background: var(--surface-tertiary);
     transform: translateY(-1px);
   }
 
@@ -779,18 +842,17 @@
     font-family: var(--font-display);
     font-weight: 600;
     color: var(--text-primary);
-    font-size: 14px;
-    letter-spacing: 0.02em;
+    font-size: 14.5px;
     margin-bottom: 5px;
   }
 
   .focus-item .f-head::before {
     content: '▸ ';
     font-family: var(--font-mono);
-    color: var(--text-muted);
+    color: var(--accent-cyan);
   }
 
-  .focus-item p { color: var(--text-muted); font-size: 12px; line-height: 1.55; }
+  .focus-item p { color: var(--text-muted); font-size: 12.5px; line-height: 1.56; }
 
   .stats-grid {
     display: grid;
@@ -801,30 +863,33 @@
 
   .stat-cell {
     border: 1px solid var(--border);
-    background: var(--glass-card);
-    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-elevated);
+    padding: 13px 15px;
   }
 
   .stat-label { font-size: 10px; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 5px; }
   .stat-value {
     font-family: var(--font-display);
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 700;
     color: var(--text-primary);
-    text-shadow: var(--glow-soft);
   }
+  .stat-value.accent { color: var(--accent-cyan); }
 
   /* ─── PROJECTS SECTION ─── */
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
 
   .filter-btn {
-    background: transparent;
+    background: var(--surface-elevated);
     border: 1px solid var(--border);
-    color: var(--text-muted);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.1em;
-    padding: 5px 11px;
+    letter-spacing: 0.08em;
+    padding: 6px 13px;
+    min-height: 30px;
     cursor: pointer;
     transition: all 0.16s ease;
   }
@@ -832,10 +897,11 @@
   .filter-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
 
   .filter-btn.active {
-    background: var(--text-primary);
-    color: var(--bg-pitch);
-    border-color: var(--text-primary);
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
     font-weight: 600;
+    box-shadow: 0 0 16px rgba(10, 132, 255, 0.35);
   }
 
   .projects-grid {
@@ -846,20 +912,21 @@
 
   .project-card {
     border: 1px solid var(--border);
-    background: var(--glass-card);
-    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-elevated);
+    padding: 17px 19px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 11px;
+    gap: 12px;
     transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
   }
 
   .project-card:hover {
     border-color: var(--border-strong);
-    background: rgba(245, 245, 247, 0.055);
+    background: var(--surface-tertiary);
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
   }
 
   .project-card.hidden { display: none; }
@@ -870,82 +937,90 @@
     justify-content: space-between;
     font-size: 10.5px;
     color: var(--text-muted);
-    border-bottom: 1px solid rgba(245, 245, 247, 0.1);
-    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(164, 198, 255, 0.1);
+    padding-bottom: 8px;
   }
 
-  .proj-cat { color: var(--text-primary); opacity: 0.85; letter-spacing: 0.08em; }
+  .proj-cat {
+    color: var(--accent-cyan);
+    letter-spacing: 0.08em;
+    background: rgba(100, 210, 255, 0.09);
+    border: 1px solid rgba(100, 210, 255, 0.2);
+    border-radius: var(--radius-pill);
+    padding: 1px 8px;
+  }
 
   .proj-title {
     font-family: var(--font-display);
     font-size: 19px;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     color: var(--text-primary);
-    text-shadow: var(--glow-soft);
-    margin: 4px 0 3px;
+    margin: 5px 0 4px;
     min-height: 26px;
   }
 
-  .proj-desc { font-size: 12px; color: var(--text-muted); line-height: 1.62; }
+  .proj-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.62; }
 
   .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 
   .proj-tag {
-    font-size: 10px;
+    font-size: 10.5px;
     color: var(--text-secondary);
-    border: 1px solid rgba(245, 245, 247, 0.16);
-    padding: 2px 7px;
-    letter-spacing: 0.06em;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(164, 198, 255, 0.14);
+    border-radius: 6px;
+    padding: 2px 8px;
+    letter-spacing: 0.04em;
   }
 
   .proj-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 9px;
-    border-top: 1px dashed rgba(245, 245, 247, 0.12);
+    padding-top: 10px;
+    border-top: 1px dashed rgba(164, 198, 255, 0.14);
     font-size: 11px;
   }
 
-  .proj-metric { color: var(--text-dim); }
-  .proj-links { display: flex; gap: 10px; }
+  .proj-metric { color: var(--text-muted); }
+  .proj-links { display: flex; gap: 8px; }
 
   .ascii-link {
-    color: var(--text-primary);
+    color: var(--accent-cyan);
     text-decoration: none;
-    letter-spacing: 0.08em;
-    padding: 2px 6px;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 6px;
     border: 1px solid transparent;
     transition: all 0.16s ease;
   }
 
   .ascii-link:hover {
+    color: #ffffff;
     border-color: var(--border-strong);
-    text-shadow: var(--glow);
-    background: rgba(245, 245, 247, 0.08);
+    background: rgba(100, 210, 255, 0.12);
   }
 
   /* ─── SKILLS SECTION ─── */
   .skills-tree {
-    font-size: 12.5px;
-    line-height: 1.82;
+    font-size: 13px;
+    line-height: 1.86;
     border: 1px solid var(--border);
-    background: var(--glass-card);
-    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-elevated);
+    padding: 18px 20px;
   }
 
   .tree-root {
     font-family: var(--font-display);
-    font-size: 16px;
+    font-size: 17px;
     color: var(--text-primary);
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-shadow: var(--glow-soft);
     margin-bottom: 6px;
   }
 
-  .tree-branch { color: var(--text-primary); font-weight: 600; margin-top: 6px; letter-spacing: 0.04em; }
+  .tree-branch { color: var(--accent-cyan); font-weight: 600; margin-top: 7px; letter-spacing: 0.03em; }
   .tree-glyph { color: var(--text-dim); white-space: pre; }
 
   .skill-row {
@@ -953,16 +1028,17 @@
     grid-template-columns: minmax(175px, 1.15fr) auto 46px;
     align-items: center;
     gap: 12px;
-    padding: 2px 6px;
-    margin: 0 -6px;
+    padding: 3px 8px;
+    margin: 0 -8px;
+    border-radius: 7px;
     cursor: default;
     transition: background 0.14s ease;
   }
 
-  .skill-row:hover { background: rgba(245, 245, 247, 0.07); }
+  .skill-row:hover { background: rgba(100, 210, 255, 0.09); }
 
   .skill-name {
-    color: rgba(245, 245, 247, 0.9);
+    color: var(--text-primary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -971,28 +1047,34 @@
   .skill-bar {
     font-family: var(--font-mono);
     letter-spacing: 1px;
-    color: var(--text-primary);
-    text-shadow: var(--glow-soft);
     white-space: nowrap;
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
-  .skill-bar .empty { color: var(--text-dim); text-shadow: none; }
-  .skill-pct { text-align: right; color: var(--text-muted); font-size: 11.5px; }
+  .skill-bar .filled {
+    background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .skill-bar .empty { color: rgba(164, 198, 255, 0.18); }
+  .skill-pct { text-align: right; color: var(--text-secondary); font-size: 11.5px; }
 
   .skill-inspector {
     margin-top: 12px;
     border: 1px solid var(--border);
-    background: rgba(4, 4, 8, 0.72);
-    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-console);
+    padding: 11px 15px;
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
 
-  .skill-inspector .insp-tag { color: var(--text-primary); font-weight: 600; flex-shrink: 0; }
+  .skill-inspector .insp-tag { color: var(--accent-cyan); font-weight: 600; flex-shrink: 0; }
 
   /* ─── CONTACT & INTERACTIVE TERMINAL CONSOLE ─── */
   .contact-grid {
@@ -1004,8 +1086,9 @@
 
   .contact-card {
     border: 1px solid var(--border);
-    background: var(--glass-card);
-    padding: 14px 15px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-elevated);
+    padding: 15px 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1015,43 +1098,54 @@
 
   .contact-card:hover {
     border-color: var(--border-strong);
-    background: rgba(245, 245, 247, 0.055);
+    background: var(--surface-tertiary);
     transform: translateY(-1px);
   }
 
-  .c-label { font-size: 10px; letter-spacing: 0.16em; color: var(--text-muted); }
+  .c-label { font-size: 10px; letter-spacing: 0.15em; color: var(--text-muted); }
   .c-value {
     font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 14.5px;
+    font-weight: 600;
     color: var(--text-primary);
     word-break: break-all;
   }
 
   .c-action {
     align-self: flex-start;
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text-primary);
+    background: rgba(100, 210, 255, 0.08);
+    border: 1px solid rgba(100, 210, 255, 0.25);
+    border-radius: var(--radius-pill);
+    color: var(--accent-cyan);
     font-family: var(--font-mono);
     font-size: 10.5px;
-    letter-spacing: 0.08em;
-    padding: 5px 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+    min-height: 28px;
     cursor: pointer;
     text-decoration: none;
     transition: all 0.16s ease;
   }
 
-  .c-action:hover,
+  .c-action:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
   .c-action.copied {
-    background: var(--text-primary);
-    color: var(--bg-pitch);
-    border-color: var(--text-primary);
+    background: var(--status-online);
+    color: #04130a;
+    border-color: var(--status-online);
+    font-weight: 700;
   }
 
   .console-shell {
     border: 1px solid var(--border);
-    background: rgba(3, 3, 6, 0.88);
+    border-radius: var(--radius-sm);
+    background: var(--surface-console);
+    overflow: hidden;
     display: flex;
     flex-direction: column;
   }
@@ -1062,60 +1156,62 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 8px 12px;
-    border-bottom: 1px solid rgba(245, 245, 247, 0.12);
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(164, 198, 255, 0.12);
     font-size: 11px;
     color: var(--text-muted);
-    background: rgba(245, 245, 247, 0.03);
+    background: rgba(255, 255, 255, 0.025);
   }
 
   .quick-cmds { display: flex; flex-wrap: wrap; gap: 5px; }
 
   .q-cmd {
-    background: transparent;
-    border: 1px solid rgba(245, 245, 247, 0.16);
-    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(164, 198, 255, 0.16);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
     font-family: var(--font-mono);
     font-size: 10px;
-    padding: 2px 7px;
+    padding: 3px 9px;
     cursor: pointer;
     transition: all 0.14s ease;
   }
 
   .q-cmd:hover {
-    color: var(--text-primary);
+    color: var(--accent-cyan);
     border-color: var(--border-strong);
-    background: rgba(245, 245, 247, 0.08);
+    background: rgba(100, 210, 255, 0.1);
   }
 
   .console-output {
-    height: 190px;
+    height: 192px;
     overflow-y: auto;
-    padding: 12px 14px;
+    padding: 13px 15px;
     font-size: 12px;
-    line-height: 1.65;
+    line-height: 1.66;
     scrollbar-width: thin;
-    scrollbar-color: rgba(245, 245, 247, 0.24) transparent;
+    scrollbar-color: rgba(100, 210, 255, 0.24) transparent;
   }
 
   .console-output::-webkit-scrollbar { width: 5px; }
-  .console-output::-webkit-scrollbar-thumb { background: rgba(245, 245, 247, 0.2); }
+  .console-output::-webkit-scrollbar-thumb { background: rgba(100, 210, 255, 0.22); border-radius: 3px; }
 
   .con-line { white-space: pre-wrap; word-break: break-word; margin-bottom: 3px; }
-  .con-line.cmd-echo { color: var(--text-primary); margin-top: 6px; }
+  .con-line.cmd-echo { color: var(--accent-cyan); margin-top: 6px; }
   .con-line.muted { color: var(--text-muted); }
-  .con-line.bright { color: var(--text-primary); text-shadow: var(--glow-soft); }
+  .con-line.bright { color: var(--text-primary); }
+  .con-line.success { color: var(--status-online); }
 
   .console-input-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 14px;
-    border-top: 1px solid rgba(245, 245, 247, 0.14);
-    background: rgba(0, 0, 0, 0.52);
+    padding: 10px 15px;
+    border-top: 1px solid rgba(164, 198, 255, 0.14);
+    background: rgba(5, 7, 14, 0.72);
   }
 
-  .console-prompt { color: var(--text-primary); font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .console-prompt { color: var(--accent-cyan); font-size: 12px; font-weight: 500; white-space: nowrap; }
 
   #console-input {
     flex: 1;
@@ -1124,17 +1220,46 @@
     outline: none;
     color: var(--text-primary);
     font-family: var(--font-mono);
-    font-size: 12px;
-    caret-color: var(--text-primary);
+    font-size: 12.5px;
+    caret-color: var(--accent-cyan);
   }
 
   #console-input::placeholder { color: var(--text-dim); }
 
+  /* ─── APPLE ACCESSIBILITY FALLBACKS ─── */
+  @media (prefers-reduced-transparency: reduce) {
+    :root {
+      --glass-bar: #0c101d;
+      --glass-hud: #0f1424;
+      --glass-modal: #0d1220;
+      --glass-blur: none;
+      --glass-blur-soft: none;
+      --border: rgba(164, 198, 255, 0.28);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --text-secondary: #e2e8f5;
+      --text-muted: #b8c6df;
+      --border: rgba(164, 198, 255, 0.42);
+      --border-strong: rgba(100, 210, 255, 0.78);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   /* ─── RESPONSIVE DESIGN ─── */
   @media (max-width: 960px) {
     .hud-tr { display: none; }
-    .hud-tl { max-width: 260px; padding: 11px 13px; }
-    .hud-heading { font-size: 20px; }
+    .hud-tl { max-width: 265px; padding: 12px 14px; }
+    .hud-heading { font-size: 21px; }
   }
 
   @media (max-width: 820px) {
@@ -1145,24 +1270,21 @@
   }
 
   @media (max-width: 640px) {
-    :root { --top-h: 52px; --bot-h: 42px; }
+    :root { --top-h: 54px; --bot-h: 44px; }
     .top-bar { padding: 0 10px; gap: 6px; }
     .brand .glyph { display: none; }
     .brand .name { font-size: 14px; }
-    .nav-links { gap: 0; }
-    .nav-btn { font-size: 10px; letter-spacing: 0.06em; padding: 6px 5px; }
-    .nav-btn::before, .nav-btn::after { display: none; }
-    .nav-btn.active { border-bottom-color: var(--text-primary); }
+    .nav-links { gap: 1px; padding: 2px; }
+    .nav-btn { font-size: 10px; letter-spacing: 0.04em; padding: 6px 8px; min-height: 32px; }
 
-    /* Compact mobile HUD so center ASCII art stays wide open */
     .hud-tl {
       top: 12px;
       left: 12px;
       right: 12px;
       max-width: none;
-      padding: 10px 12px;
+      padding: 11px 14px;
     }
-    .hud-sub { font-size: 11px; }
+    .hud-sub { font-size: 11.5px; }
     .hud-br { display: none; }
     .hud-bl {
       bottom: 12px;
@@ -1173,24 +1295,25 @@
     .hud-btn-primary, .hud-btn-ghost {
       flex: 1;
       text-align: center;
-      padding: 8px 10px;
-      font-size: 10.5px;
+      padding: 10px 10px;
+      min-height: 44px;
+      font-size: 11px;
     }
 
     #modal-backdrop { padding: 10px; }
-    .term-body { padding: 15px 15px 18px; }
-    .skill-row { grid-template-columns: minmax(112px, 1fr) auto 36px; gap: 6px; font-size: 11px; }
-    .skill-bar { font-size: 9.5px; letter-spacing: 0; }
-    .status-bar { padding: 0 10px; font-size: 10.5px; }
+    .term-body { padding: 16px 16px 20px; }
+    .skill-row { grid-template-columns: minmax(112px, 1fr) auto 38px; gap: 6px; font-size: 11.5px; }
+    .skill-bar { font-size: 10px; letter-spacing: 0; }
+    .status-bar { padding: 0 12px; font-size: 11px; }
   }
 </style>
 </head>
 <body class="crt-enabled">
 
-  <!-- Full-viewport 3D parallax pure ASCII matrix stage -->
+  <!-- Full-viewport 3D parallax Apple Dark Pro ASCII matrix stage -->
   <div id="stage">
     <div id="ascii-parallax">
-      <canvas id="ascii-stage-canvas" aria-label="Monochrome ASCII art of Yanis with winged cherubs"></canvas>
+      <canvas id="ascii-stage-canvas" aria-label="Color-graded monochrome and cyan ASCII art of Yanis with winged cherubs"></canvas>
     </div>
   </div>
 
@@ -1200,7 +1323,7 @@
   <!-- Brief boot banner during cinematic ASCII decode intro -->
   <div id="boot-banner">DECODING YANIS.MATRIX // 100×55</div>
 
-  <!-- Top Navigation Bar -->
+  <!-- Top Navigation Bar (Liquid Glass) -->
   <header class="top-bar chrome-reveal">
     <a class="brand" id="brand-home" href="#home" aria-label="Return to Home">
       <span class="glyph">┌─</span>
@@ -1218,49 +1341,49 @@
 
     <div class="top-meta">
       <span id="live-clock">00:00:00</span>
-      <span><span class="status-dot">●</span> ONLINE</span>
+      <span class="status-pill"><span class="status-dot">●</span> ONLINE</span>
     </div>
   </header>
 
-  <!-- Modern Corner HUD (leaves center open for Yanis & cherubs ASCII art) -->
+  <!-- Modern Apple Liquid Glass Corner HUD -->
   <div class="hero-hud chrome-reveal">
     <div class="hud-corner hud-tl">
       <div class="hud-kicker">01 // PORTFOLIO</div>
       <div class="hud-heading">Yanis</div>
-      <div class="hud-sub">Software Developer crafting fast systems, developer tooling &amp; sharp monochrome web interfaces.</div>
+      <div class="hud-sub">Software Developer crafting fast systems, developer tooling &amp; luminous dark web interfaces.</div>
     </div>
 
     <div class="hud-corner hud-tr">
-      <div class="hud-tr-row"><span class="k">STATUS</span><span class="v"><span class="status-dot">●</span> AVAILABLE</span></div>
-      <div class="hud-tr-row"><span class="k">GITHUB</span><span class="v">@Yanisfe</span></div>
+      <div class="hud-tr-row"><span class="k">STATUS</span><span class="v online"><span class="status-dot">●</span> AVAILABLE</span></div>
+      <div class="hud-tr-row"><span class="k">GITHUB</span><span class="v accent">@Yanisfe</span></div>
       <div class="hud-tr-row"><span class="k">MATRIX</span><span class="v">100×55 · 60FPS</span></div>
       <div class="hud-tr-row"><span class="k">CURSOR</span><span class="v" id="hud-coords">X:0000 Y:0000</span></div>
     </div>
 
     <div class="hud-corner hud-bl">
-      <button class="hud-btn-primary" id="hud-explore-btn">EXPLORE PROJECTS ↗</button>
-      <button class="hud-btn-ghost" id="hud-about-btn">[ ABOUT ]</button>
-      <button class="hud-btn-ghost" id="hud-shell-btn">[ SHELL &gt;_ ]</button>
+      <button class="hud-btn-primary" id="hud-explore-btn">Explore Projects ↗</button>
+      <button class="hud-btn-ghost" id="hud-about-btn">About</button>
+      <button class="hud-btn-ghost" id="hud-shell-btn">Shell &gt;_</button>
     </div>
 
     <div class="hud-corner hud-br">
       <div class="hud-quick-links">
-        <a class="hud-link" href="https://github.com/Yanisfe" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-        <button class="hud-link" id="hud-skills-btn">SKILLS</button>
-        <button class="hud-link" id="hud-replay-btn" title="Replay ASCII decode intro">↻ INTRO</button>
+        <a class="hud-link" href="https://github.com/Yanisfe" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button class="hud-link" id="hud-skills-btn">Skills</button>
+        <button class="hud-link" id="hud-replay-btn" title="Replay ASCII decode intro">↻ Intro</button>
       </div>
       <div class="hud-micro-hint">CLICK ANYWHERE TO RIPPLE · [1–5] MODULES</div>
     </div>
   </div>
 
-  <!-- Terminal Overlay Window -->
+  <!-- Liquid Glass Terminal Overlay Sheet -->
   <div id="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <section id="terminal-window">
       <div class="term-frame-top">
         <span class="frame-corner">┌─</span>
         <span class="term-title" id="term-title">~/yanis/about.txt</span>
         <span class="frame-line"></span>
-        <button class="term-close" id="term-close-btn" title="Close (ESC)">[ESC ×]</button>
+        <button class="term-close" id="term-close-btn" title="Close (ESC)">ESC ×</button>
         <span class="frame-corner">─┐</span>
       </div>
 
@@ -1268,7 +1391,7 @@
 
       <div class="term-frame-bottom">
         <span class="frame-corner">└─</span>
-        <span id="term-footer-meta">UTF-8 │ MONOCHROME │ 60FPS</span>
+        <span id="term-footer-meta">UTF-8 │ DARK PRO │ 60FPS</span>
         <span class="frame-line"></span>
         <span>[←/→] SWITCH</span>
         <span class="frame-corner">─┘</span>
@@ -1276,9 +1399,9 @@
     </section>
   </div>
 
-  <!-- Bottom Terminal Status Bar -->
+  <!-- Bottom Terminal Status Bar (Liquid Glass) -->
   <footer class="status-bar chrome-reveal">
-    <div class="status-prompt" id="status-prompt-trigger" title="Open interactive terminal">
+    <div class="status-prompt" id="status-prompt-trigger" title="Open interactive terminal" tabindex="0" role="button">
       <span class="user">yanis@portfolio:~$</span>
       <span class="cmd-live" id="status-cmd-live">idle</span>
       <span class="cursor-block" aria-hidden="true"></span>
@@ -1289,7 +1412,7 @@
     </div>
 
     <div class="status-controls">
-      <button class="util-btn active-toggle" id="crt-toggle-btn" title="Toggle CRT scanlines">[CRT:ON]</button>
+      <button class="util-btn active-toggle" id="crt-toggle-btn" title="Toggle CRT scanlines">CRT: ON</button>
     </div>
   </footer>
 
@@ -1391,7 +1514,7 @@
       id: '02',
       title: 'MONOLITH UI',
       category: 'WEB',
-      desc: 'Zero-dependency monochrome component & terminal layout toolkit engineered for crisp keyboard navigation and locked 60fps canvas motion.',
+      desc: 'Zero-dependency Liquid Glass & ASCII layout toolkit engineered for crisp keyboard navigation and locked 60fps canvas motion.',
       stack: ['TypeScript', 'Canvas 2D', 'CSS Grid', 'A11y'],
       metric: '4.2KB gzipped',
       live: 'https://yanisfe.github.io/yanis-portfolio/',
@@ -1453,7 +1576,7 @@
   const body = document.body;
   const asciiParallax = document.getElementById('ascii-parallax');
   const stageCanvas = document.getElementById('ascii-stage-canvas');
-  const ctx = stageCanvas.getContext('2d', { alpha: false });
+  const ctx = stageCanvas.getContext('2d', { alpha: true });
   const bootBanner = document.getElementById('boot-banner');
   const hudCoords = document.getElementById('hud-coords');
   const crtToggleBtn = document.getElementById('crt-toggle-btn');
@@ -1468,6 +1591,8 @@
   const liveClock = document.getElementById('live-clock');
   const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
 
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   let activeSection = 'home';
   let activeProjectFilter = 'ALL';
   let typewriterTimer = null;
@@ -1479,7 +1604,7 @@
      ========================================================================= */
   function toggleCRT() {
     const enabled = body.classList.toggle('crt-enabled');
-    crtToggleBtn.textContent = enabled ? '[CRT:ON]' : '[CRT:OFF]';
+    crtToggleBtn.textContent = enabled ? 'CRT: ON' : 'CRT: OFF';
     crtToggleBtn.classList.toggle('active-toggle', enabled);
     return enabled;
   }
@@ -1494,22 +1619,25 @@
   setInterval(updateClock, 1000);
 
   /* =========================================================================
-     PURE MONOCHROME ASCII MATRIX ENGINE WITH CINEMATIC DECODE INTRO (60FPS)
+     APPLE DARK PRO COLOR-GRADED ASCII MATRIX ENGINE (60FPS)
+     - Subtle Midnight Sapphire/Indigo '-' background grid
+     - Pearl-White -> Ice-Cyan -> Indigo-Silver shading across Yanis & cherubs
+     - Electric Cyan hover glow/ripple, click shockwaves & grid-locked twinkles
      ========================================================================= */
   const ART_COLS = ASCII_ART_RAW[0].length; // 100
   const ART_ROWS = ASCII_ART_RAW.length;    // 55
-  const ART_ACTIVE_ROWS = 41;               // rows 7..47 carry the artwork
+  const ART_ACTIVE_ROWS = 41;
   const DECODE_POOL = '@#%&*+=/;:░▒▓';
 
+  // Apple Dark Pro luminance + subtle indigo-to-cyan-to-pearl gradient by character density
   const SHADE_MAP = {
-    '=': { r: 178, g: 178, b: 192, a: 0.44, glow: 0 },
-    '+': { r: 210, g: 210, b: 222, a: 0.64, glow: 0 },
-    '*': { r: 236, g: 236, b: 244, a: 0.82, glow: 0.14 },
-    '#': { r: 249, g: 249, b: 254, a: 0.94, glow: 0.30 },
-    '%': { r: 255, g: 255, b: 255, a: 1.00, glow: 0.45 }
+    '=': { r: 126, g: 152, b: 224, a: 0.48, glow: 0 },     // soft sapphire-indigo edge
+    '+': { r: 146, g: 196, b: 248, a: 0.68, glow: 0.08 },  // cool ice-blue midtone
+    '*': { r: 196, g: 228, b: 255, a: 0.84, glow: 0.18 },  // bright sky-pearl
+    '#': { r: 234, g: 245, b: 255, a: 0.95, glow: 0.32 },  // radiant pearl-white
+    '%': { r: 255, g: 255, b: 255, a: 1.00, glow: 0.48 }   // luminous pure white peak
   };
 
-  // Pre-extract non-dash artwork cells with staggered cinematic decode delays
   const artCells = [];
   const artCellLookup = new Set();
   for (let r = 0; r < ART_ROWS; r++) {
@@ -1517,15 +1645,17 @@
     for (let c = 0; c < ART_COLS; c++) {
       const ch = line[c];
       if (ch !== '-' && SHADE_MAP[ch]) {
-        // Radial + diagonal reveal order from center outward for dramatic decode
         const distFromCenter = Math.hypot((c - 50) / 50, (r - 27) / 22);
         const jitter = ((c * 37 + r * 53) % 100) / 100;
         const lockTime = 0.42 + distFromCenter * 0.72 + jitter * 0.48;
+        // Subtle positional tint: cherubs pick up cooler cyan/indigo edge glow, center "Yanis" stays luminous pearl-ice
+        const horizBlend = c / ART_COLS;
         artCells.push({
           ac: c,
           ar: r,
           ch,
           shade: SHADE_MAP[ch],
+          horizBlend,
           phase: c * 0.13 + r * 0.19 + ((c * 17 + r * 31) % 23) * 0.11,
           speed: 0.85 + ((c * 7 + r * 13) % 11) * 0.07,
           lockTime,
@@ -1542,7 +1672,7 @@
   let clickRipples = [];
 
   const bgGridCanvas = document.createElement('canvas');
-  const bgGridCtx = bgGridCanvas.getContext('2d', { alpha: false });
+  const bgGridCtx = bgGridCanvas.getContext('2d', { alpha: true });
 
   const OVERDRAW = 38;
   let vw = window.innerWidth;
@@ -1562,12 +1692,17 @@
   let artOffsetRow = 0;
   let fontSpec = '500 12px "JetBrains Mono", Consolas, monospace';
 
-  // Cinematic intro state
   const INTRO_DURATION = 1.85;
-  let introClock = 0;
-  let uiRevealed = false;
+  let introClock = prefersReducedMotion ? INTRO_DURATION + 1 : 0;
+  let uiRevealed = prefersReducedMotion;
+
+  if (prefersReducedMotion) {
+    body.classList.add('ui-ready');
+    bootBanner.classList.add('done');
+  }
 
   function triggerIntroReplay() {
+    if (prefersReducedMotion) return;
     introClock = 0;
     bootBanner.classList.remove('done');
     bootBanner.textContent = 'DECODING YANIS.MATRIX // 100×55';
@@ -1596,9 +1731,10 @@
           gc,
           gr,
           char: TWINKLE_CHARS[Math.floor(Math.random() * TWINKLE_CHARS.length)],
+          isCyan: Math.random() < 0.62,
           age: Math.random() * 0.6,
           dur: 2.2 + Math.random() * 3.4,
-          peak: 0.28 + Math.random() * 0.36
+          peak: 0.34 + Math.random() * 0.4
         };
       }
     }
@@ -1610,13 +1746,13 @@
     bgGridCanvas.height = Math.floor(ch * dpr);
     bgGridCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    bgGridCtx.fillStyle = '#000000';
-    bgGridCtx.fillRect(0, 0, cw, ch);
+    bgGridCtx.clearRect(0, 0, cw, ch);
 
     bgGridCtx.font = fontSpec;
     bgGridCtx.textAlign = 'center';
     bgGridCtx.textBaseline = 'middle';
-    bgGridCtx.fillStyle = 'rgba(245, 245, 247, 0.08)';
+    // Subtle midnight sapphire-slate matrix dashes
+    bgGridCtx.fillStyle = 'rgba(130, 170, 238, 0.11)';
 
     for (let gr = 0; gr < gridRows; gr++) {
       const y = originY + gr * cellH;
@@ -1646,10 +1782,9 @@
     ctx.font = '500 100px "JetBrains Mono", Consolas, monospace';
     const charRatio = ctx.measureText('M').width / 100;
 
-    const topH = vw <= 640 ? 52 : 52;
-    const botH = vw <= 640 ? 42 : 42;
-    // Slight extra vertical breathing room on small mobile for top/bottom HUD
-    const hudPad = vw <= 640 ? 150 : 42;
+    const topH = vw <= 640 ? 54 : 56;
+    const botH = 44;
+    const hudPad = vw <= 640 ? 156 : 42;
     const safeW = vw * (vw <= 640 ? 0.94 : 0.88);
     const safeH = Math.max(180, vh - topH - botH - hudPad) * 0.94;
 
@@ -1679,7 +1814,7 @@
 
     buildStaticDashGrid();
 
-    const twinkleCount = Math.max(26, Math.min(60, Math.floor((gridCols * gridRows) / 145)));
+    const twinkleCount = Math.max(28, Math.min(64, Math.floor((gridCols * gridRows) / 140)));
     twinkles = [];
     for (let i = 0; i < twinkleCount; i++) {
       const t = spawnTwinkle();
@@ -1693,7 +1828,6 @@
   window.addEventListener('resize', resizeStage);
   resizeStage();
 
-  // Re-measure cleanly once JetBrains Mono finishes loading from Google Fonts
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => resizeStage());
   }
@@ -1718,13 +1852,14 @@
   });
 
   window.addEventListener('click', (e) => {
+    if (prefersReducedMotion) return;
     if (activeSection !== 'home') return;
     if (e.target.closest('header, footer, .hud-corner')) return;
     clickRipples.push({
       x: e.clientX + OVERDRAW,
       y: e.clientY + OVERDRAW,
       radius: 0,
-      maxRadius: Math.min(vw, vh) * 0.52,
+      maxRadius: Math.min(vw, vh) * 0.54,
       alpha: 1
     });
   });
@@ -1737,8 +1872,7 @@
     lastNow = now;
     elapsed += dt;
 
-    // Advance cinematic ASCII decode clock
-    if (introClock < INTRO_DURATION + 0.5) {
+    if (!prefersReducedMotion && introClock < INTRO_DURATION + 0.5) {
       introClock += dt;
       if (introClock < INTRO_DURATION) {
         const pct = Math.min(99, Math.floor((introClock / INTRO_DURATION) * 100));
@@ -1753,51 +1887,56 @@
       }
     }
 
-    // Smooth 3D parallax tilt with subtle idle float
-    const idleX = Math.sin(elapsed * 0.45) * 0.14;
-    const idleY = Math.cos(elapsed * 0.36) * 0.12;
-    const goalX = pointer.active ? pointer.nx : idleX;
-    const goalY = pointer.active ? pointer.ny : idleY;
+    // 3D parallax tilt (disabled under prefers-reduced-motion)
+    if (!prefersReducedMotion) {
+      const idleX = Math.sin(elapsed * 0.45) * 0.14;
+      const idleY = Math.cos(elapsed * 0.36) * 0.12;
+      const goalX = pointer.active ? pointer.nx : idleX;
+      const goalY = pointer.active ? pointer.ny : idleY;
 
-    pointer.tx += (goalX - pointer.tx) * 0.065;
-    pointer.ty += (goalY - pointer.ty) * 0.065;
+      pointer.tx += (goalX - pointer.tx) * 0.065;
+      pointer.ty += (goalY - pointer.ty) * 0.065;
 
-    const rotY = pointer.tx * 4.8;
-    const rotX = -pointer.ty * 3.8;
-    const shiftX = -pointer.tx * 13;
-    const shiftY = -pointer.ty * 9;
+      const rotY = pointer.tx * 4.8;
+      const rotX = -pointer.ty * 3.8;
+      const shiftX = -pointer.tx * 13;
+      const shiftY = -pointer.ty * 9;
 
-    asciiParallax.style.transform =
-      `translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0) ` +
-      `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      asciiParallax.style.transform =
+        `translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0) ` +
+        `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    }
 
-    // 1. Blit pre-rendered faint '-' matrix
+    // Clear transparent canvas so midnight sapphire atmospheric aura shines cleanly behind it
+    ctx.clearRect(0, 0, cw, ch);
+
+    // 1. Blit pre-rendered midnight '-' matrix
     ctx.drawImage(bgGridCanvas, 0, 0, cw, ch);
 
     ctx.font = fontSpec;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    // Subtle monochrome intro scan bar during first 0.75s
-    if (introClock < 0.78) {
+    // Cyan-tinted intro scan bar during first 0.78s
+    if (!prefersReducedMotion && introClock < 0.78) {
       const scanY = (introClock / 0.78) * ch;
-      const grad = ctx.createLinearGradient(0, scanY - 40, 0, scanY + 6);
-      grad.addColorStop(0, 'rgba(255,255,255,0)');
-      grad.addColorStop(1, 'rgba(245,245,247,0.16)');
+      const grad = ctx.createLinearGradient(0, scanY - 46, 0, scanY + 6);
+      grad.addColorStop(0, 'rgba(10, 132, 255, 0)');
+      grad.addColorStop(1, 'rgba(100, 210, 255, 0.22)');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, scanY - 40, cw, 46);
+      ctx.fillRect(0, scanY - 46, cw, 52);
     }
 
     // Update active click ripples
     for (let i = clickRipples.length - 1; i >= 0; i--) {
       const rp = clickRipples[i];
-      rp.radius += dt * 420;
+      rp.radius += dt * 430;
       rp.alpha = Math.max(0, 1 - rp.radius / rp.maxRadius);
       if (rp.alpha <= 0.01) clickRipples.splice(i, 1);
     }
 
-    // 2. Grid-locked ambient twinkles in outer '-' cells
-    if (introClock > 0.6) {
+    // 2. Grid-locked ambient twinkles (ice-cyan & pearl) in outer '-' cells
+    if (!prefersReducedMotion && introClock > 0.6) {
       for (let i = 0; i < twinkles.length; i++) {
         const tw = twinkles[i];
         tw.age += dt;
@@ -1818,19 +1957,19 @@
         const x = originX + tw.gc * cellW;
         const y = originY + tw.gr * cellH;
 
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(x - cellW * 0.52, y - cellH * 0.52, cellW * 1.04, cellH * 1.04);
-
-        ctx.fillStyle = `rgba(245, 245, 247, ${a.toFixed(3)})`;
+        ctx.clearRect(x - cellW * 0.52, y - cellH * 0.52, cellW * 1.04, cellH * 1.04);
+        ctx.fillStyle = tw.isCyan
+          ? `rgba(100, 210, 255, ${a.toFixed(3)})`
+          : `rgba(240, 246, 255, ${a.toFixed(3)})`;
         ctx.fillText(tw.char, x, y);
       }
     }
 
-    // 3. Soft mouse hover glow & subtle ripple over nearby '-' cells
-    const hoverRadius = Math.max(95, cellW * 15);
+    // 3. Soft Electric Cyan mouse hover glow & ripple over nearby '-' cells
+    const hoverRadius = Math.max(100, cellW * 15.5);
     const hoverRadiusSq = hoverRadius * hoverRadius;
 
-    if (pointer.active && activeSection === 'home' && introClock > 0.9) {
+    if (!prefersReducedMotion && pointer.active && activeSection === 'home' && introClock > 0.9) {
       const minC = Math.max(0, Math.floor((pointer.cx - hoverRadius - originX) / cellW));
       const maxC = Math.min(gridCols - 1, Math.ceil((pointer.cx + hoverRadius - originX) / cellW));
       const minR = Math.max(0, Math.floor((pointer.cy - hoverRadius - originY) / cellH));
@@ -1849,22 +1988,21 @@
           const dist = Math.sqrt(dSq);
           const falloff = 1 - dist / hoverRadius;
           const wave = 0.5 + 0.5 * Math.sin(dist * 0.085 - elapsed * 5.2);
-          const glowA = 0.08 + falloff * falloff * (0.24 + wave * 0.14);
+          const glowA = 0.12 + falloff * falloff * (0.34 + wave * 0.18);
 
-          ctx.fillStyle = '#000000';
-          ctx.fillRect(x - cellW * 0.5, y - cellH * 0.5, cellW, cellH);
+          ctx.clearRect(x - cellW * 0.5, y - cellH * 0.5, cellW, cellH);
 
           const glyph = falloff > 0.72 && wave > 0.65 ? '+' : '-';
-          ctx.fillStyle = `rgba(245, 245, 247, ${glowA.toFixed(3)})`;
+          ctx.fillStyle = `rgba(100, 210, 255, ${glowA.toFixed(3)})`;
           ctx.fillText(glyph, x, y);
         }
       }
     }
 
-    // 4. Click ripple ring across outer '-' cells
+    // 4. Electric Cyan -> Blue click shockwave ring across outer '-' cells
     for (let rIdx = 0; rIdx < clickRipples.length; rIdx++) {
       const rp = clickRipples[rIdx];
-      const band = 26;
+      const band = 28;
       const outer = rp.radius + band;
       const inner = Math.max(0, rp.radius - band);
       const minC = Math.max(0, Math.floor((rp.x - outer - originX) / cellW));
@@ -1880,24 +2018,22 @@
           const dist = Math.hypot(x - rp.x, y - rp.y);
           if (dist < inner || dist > outer) continue;
           const ringStrength = (1 - Math.abs(dist - rp.radius) / band) * rp.alpha;
-          const a = 0.08 + ringStrength * 0.45;
-          ctx.fillStyle = '#000000';
-          ctx.fillRect(x - cellW * 0.5, y - cellH * 0.5, cellW, cellH);
-          ctx.fillStyle = `rgba(245, 245, 247, ${a.toFixed(3)})`;
+          const a = 0.12 + ringStrength * 0.62;
+          ctx.clearRect(x - cellW * 0.5, y - cellH * 0.5, cellW, cellH);
+          ctx.fillStyle = `rgba(100, 210, 255, ${a.toFixed(3)})`;
           ctx.fillText(ringStrength > 0.55 ? '·' : '-', x, y);
         }
       }
     }
 
-    // 5. Render the 100x55 Yanis & Cherubs ASCII artwork (cinematic decode -> living shimmer + hover ripple)
-    const sweepWavePos = elapsed * 2.1;
+    // 5. Render the 100x55 Yanis & Cherubs ASCII artwork with Apple Dark Pro color shading
+    const sweepWavePos = elapsed * 2.0;
     const tickStep = Math.floor(elapsed * 22);
 
     for (let i = 0; i < artCells.length; i++) {
       const cell = artCells[i];
 
-      // Cinematic decode intro phase
-      if (introClock < cell.startTime) {
+      if (!prefersReducedMotion && introClock < cell.startTime) {
         continue;
       }
 
@@ -1908,28 +2044,31 @@
       let drawY = baseY;
       let drawChar = cell.ch;
 
-      if (introClock < cell.lockTime) {
-        // Decoding glitch state
+      if (!prefersReducedMotion && introClock < cell.lockTime) {
         const prog = (introClock - cell.startTime) / (cell.lockTime - cell.startTime);
         const poolIdx = (cell.seed + tickStep + i) % DECODE_POOL.length;
         drawChar = DECODE_POOL[poolIdx];
-        const glitchAlpha = 0.25 + prog * 0.68;
-        ctx.fillStyle = `rgba(235, 235, 245, ${glitchAlpha.toFixed(3)})`;
+        const glitchAlpha = 0.3 + prog * 0.68;
+        // Decoding glyphs shimmer in Apple Cyan & Indigo
+        ctx.fillStyle = (i + tickStep) % 3 === 0
+          ? `rgba(125, 122, 255, ${glitchAlpha.toFixed(3)})`
+          : `rgba(100, 210, 255, ${glitchAlpha.toFixed(3)})`;
         ctx.fillText(drawChar, drawX, drawY);
         continue;
       }
 
-      // Freshly locked flash boost
       const sinceLock = introClock - cell.lockTime;
-      const lockFlash = sinceLock < 0.28 ? (1 - sinceLock / 0.28) * 0.35 : 0;
+      const lockFlash = !prefersReducedMotion && sinceLock < 0.32 ? (1 - sinceLock / 0.32) : 0;
 
-      // Living shimmer + diagonal sheen across '=+*#%'
-      const localShimmer = Math.sin(elapsed * cell.speed + cell.phase) * 0.085;
-      const sheen = Math.pow(Math.max(0, Math.sin(cell.ac * 0.065 - cell.ar * 0.045 - sweepWavePos)), 6) * 0.16;
-      let boost = localShimmer + sheen + lockFlash;
+      const localShimmer = prefersReducedMotion ? 0 : Math.sin(elapsed * cell.speed + cell.phase) * 0.075;
+      const sheenWave = prefersReducedMotion
+        ? 0
+        : Math.pow(Math.max(0, Math.sin(cell.ac * 0.065 - cell.ar * 0.045 - sweepWavePos)), 6);
+      let boost = localShimmer + sheenWave * 0.18 + lockFlash * 0.34;
+      let cyanTint = sheenWave * 0.65 + lockFlash * 0.7;
 
-      // Mouse hover glow + gentle ripple displacement
-      if (pointer.active && activeSection === 'home') {
+      // Mouse hover cyan glow + gentle ripple displacement
+      if (!prefersReducedMotion && pointer.active && activeSection === 'home') {
         const dx = baseX - pointer.cx;
         const dy = baseY - pointer.cy;
         const dSq = dx * dx + dy * dy;
@@ -1940,7 +2079,8 @@
           const push = f * f * (1.8 + ripple * 1.4);
           drawX += (dx / dist) * push;
           drawY += (dy / dist) * push;
-          boost += f * 0.34;
+          boost += f * 0.32;
+          cyanTint = Math.min(1, cyanTint + f * 0.85);
         }
       }
 
@@ -1951,30 +2091,39 @@
         const dy = baseY - rp.y;
         const dist = Math.hypot(dx, dy);
         const diff = Math.abs(dist - rp.radius);
-        if (diff < 32 && dist > 0.5) {
-          const strength = (1 - diff / 32) * rp.alpha;
-          drawX += (dx / dist) * strength * 3.2;
-          drawY += (dy / dist) * strength * 3.2;
-          boost += strength * 0.35;
+        if (diff < 34 && dist > 0.5) {
+          const strength = (1 - diff / 34) * rp.alpha;
+          drawX += (dx / dist) * strength * 3.4;
+          drawY += (dy / dist) * strength * 3.4;
+          boost += strength * 0.36;
+          cyanTint = Math.min(1, cyanTint + strength * 0.9);
         }
       }
 
       const s = cell.shade;
-      const finalAlpha = Math.max(0.24, Math.min(1, s.a + boost));
+      const finalAlpha = Math.max(0.28, Math.min(1, s.a + boost));
 
-      // Subtle soft halo on peak glyphs ('#' and '%') or freshly locked/hovered characters
-      const haloStrength = s.glow + (boost > 0.22 ? 0.26 : 0);
+      // Blend base pearl/indigo shade smoothly toward vibrant Apple Cyan (#64D2FF) on sheen/hover/ripple
+      const t = Math.min(1, cyanTint * 0.75);
+      const r = Math.round(s.r + (100 - s.r) * t);
+      const g = Math.round(s.g + (210 - s.g) * t);
+      const b = Math.round(s.b + (255 - s.b) * t);
+
+      // Soft luminous cyan halo on peak glyphs ('#' and '%') and interactive bursts
+      const haloStrength = s.glow + (cyanTint > 0.25 ? 0.3 : 0);
       if (haloStrength > 0.22) {
-        ctx.fillStyle = `rgba(255, 255, 255, ${(haloStrength * 0.22).toFixed(3)})`;
-        ctx.fillText(drawChar, drawX + 0.6, drawY);
-        ctx.fillText(drawChar, drawX - 0.6, drawY);
+        ctx.fillStyle = `rgba(100, 210, 255, ${(haloStrength * 0.24).toFixed(3)})`;
+        ctx.fillText(drawChar, drawX + 0.7, drawY);
+        ctx.fillText(drawChar, drawX - 0.7, drawY);
       }
 
-      ctx.fillStyle = `rgba(${s.r}, ${s.g}, ${s.b}, ${finalAlpha.toFixed(3)})`;
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${finalAlpha.toFixed(3)})`;
       ctx.fillText(drawChar, drawX, drawY);
     }
 
-    requestAnimationFrame(renderFrame);
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(renderFrame);
+    }
   }
 
   requestAnimationFrame(renderFrame);
@@ -1982,8 +2131,12 @@
   /* =========================================================================
      TYPEWRITER & GLITCH TEXT UTILITIES
      ========================================================================= */
-  function runTypewriter(el, text, speed = 18) {
+  function runTypewriter(el, text, speed = 16) {
     if (typewriterTimer) clearInterval(typewriterTimer);
+    if (prefersReducedMotion) {
+      el.textContent = text;
+      return;
+    }
     el.textContent = '';
     let i = 0;
     typewriterTimer = setInterval(() => {
@@ -1999,12 +2152,17 @@
   function triggerStaggerReveal(container) {
     const items = container.querySelectorAll('.reveal-item');
     items.forEach((el, idx) => {
-      setTimeout(() => el.classList.add('shown'), 55 + idx * 55);
+      if (prefersReducedMotion) {
+        el.classList.add('shown');
+      } else {
+        setTimeout(() => el.classList.add('shown'), 50 + idx * 50);
+      }
     });
   }
 
   const SCRAMBLE_CHARS = '!#$%&*+/:;=?@[]^_~▓▒░';
   function attachScrambleHover(el) {
+    if (prefersReducedMotion) return;
     const original = el.dataset.text || el.textContent;
     el.dataset.text = original;
     let rafId = null;
@@ -2037,13 +2195,17 @@
     const filled = Math.round((pct / 100) * width);
     const fullStr = '█'.repeat(Math.max(0, filled));
     const emptyStr = '░'.repeat(Math.max(0, width - filled));
-    return `${fullStr}<span class="empty">${emptyStr}</span>`;
+    return `<span class="filled">${fullStr}</span><span class="empty">${emptyStr}</span>`;
   }
 
   function animateSkillBars(container) {
     const bars = container.querySelectorAll('.skill-bar');
     bars.forEach((bar, i) => {
       const target = Number(bar.dataset.pct);
+      if (prefersReducedMotion) {
+        bar.innerHTML = buildDensityBar(target);
+        return;
+      }
       let current = 0;
       setTimeout(() => {
         const tick = () => {
@@ -2056,7 +2218,7 @@
           requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
-      }, 90 + i * 35);
+      }, 85 + i * 32);
     });
   }
 
@@ -2101,15 +2263,15 @@
           <div class="about-role">SOFTWARE DEVELOPER // SYSTEMS &amp; WEB CRAFT</div>
           <p class="about-bio">
             I design and engineer fast, resilient software with an obsession for clean architecture
-            and pared-back aesthetics. From low-latency storage engines and developer CLIs to
-            monochrome web interfaces, I build tools that feel sharp, deliberate, and effortless to use.
+            and refined aesthetics. From low-latency storage engines and developer CLIs to
+            luminous web interfaces, I build tools that feel sharp, deliberate, and effortless to use.
           </p>
         </div>
         <div class="about-badge-box">┌─ SYSTEM SPEC ────────┐
 │ USER   : <span class="val">${CONFIG.handle.padEnd(11)}</span> │
 │ ROLE   : <span class="val">SWE / Dev</span>   │
 │ BASE   : <span class="val">${CONFIG.location.padEnd(11)}</span> │
-│ STATUS : <span class="val">● AVAILABLE</span> │
+│ STATUS : <span class="val-green">● AVAILABLE</span> │
 └──────────────────────┘</div>
       </div>
 
@@ -2141,7 +2303,7 @@
         </div>
         <div class="stat-cell">
           <div class="stat-label">SHIPPED</div>
-          <div class="stat-value">40+ BUILDS</div>
+          <div class="stat-value accent">40+ BUILDS</div>
         </div>
         <div class="stat-cell">
           <div class="stat-label">CORE STACK</div>
@@ -2185,7 +2347,7 @@
             <div>
               <div class="proj-top">
                 <span>┌─ ${p.id}</span>
-                <span class="proj-cat">[ ${p.category} ]</span>
+                <span class="proj-cat">${p.category}</span>
               </div>
               <h3 class="proj-title" data-text="${p.title}">${p.title}</h3>
               <p class="proj-desc">${p.desc}</p>
@@ -2197,8 +2359,8 @@
               <div class="proj-footer">
                 <span class="proj-metric">· ${p.metric}</span>
                 <div class="proj-links">
-                  <a class="ascii-link" href="${p.live}" target="_blank" rel="noopener noreferrer">[ LIVE ↗ ]</a>
-                  <a class="ascii-link" href="${p.repo}" target="_blank" rel="noopener noreferrer">[ REPO ↗ ]</a>
+                  <a class="ascii-link" href="${p.live}" target="_blank" rel="noopener noreferrer">Live ↗</a>
+                  <a class="ascii-link" href="${p.repo}" target="_blank" rel="noopener noreferrer">Repo ↗</a>
                 </div>
               </div>
             </div>
@@ -2298,7 +2460,7 @@
             <div class="c-label">┌─ GITHUB</div>
             <div class="c-value">${CONFIG.githubLabel}</div>
           </div>
-          <a class="c-action" href="${CONFIG.githubUrl}" target="_blank" rel="noopener noreferrer">[ OPEN ↗ ]</a>
+          <a class="c-action" href="${CONFIG.githubUrl}" target="_blank" rel="noopener noreferrer">Open Profile ↗</a>
         </div>
 
         <div class="contact-card">
@@ -2306,7 +2468,7 @@
             <div class="c-label">┌─ LINKEDIN</div>
             <div class="c-value">${CONFIG.linkedinLabel}</div>
           </div>
-          <a class="c-action" href="${CONFIG.linkedinUrl}" target="_blank" rel="noopener noreferrer">[ OPEN ↗ ]</a>
+          <a class="c-action" href="${CONFIG.linkedinUrl}" target="_blank" rel="noopener noreferrer">Open Profile ↗</a>
         </div>
 
         <div class="contact-card">
@@ -2314,7 +2476,7 @@
             <div class="c-label">┌─ DIRECT EMAIL</div>
             <div class="c-value">${CONFIG.email}</div>
           </div>
-          <button class="c-action" id="copy-email-btn">[ COPY EMAIL ]</button>
+          <button class="c-action" id="copy-email-btn">Copy Email</button>
         </div>
       </div>
 
@@ -2331,12 +2493,12 @@
           </div>
         </div>
         <div class="console-output" id="console-output">
-          <div class="con-line bright">Yanis Terminal Shell v2.5 — Modern Luxury ASCII Edition</div>
+          <div class="con-line bright">Yanis Terminal Shell v3.0 — Dark Pro Liquid Glass Edition</div>
           <div class="con-line muted">Type 'help' or click a command above to explore.</div>
         </div>
         <div class="console-input-row">
           <span class="console-prompt">yanis@portfolio:~$</span>
-          <input type="text" id="console-input" autocomplete="off" spellcheck="false" placeholder="type a command (e.g. help, whoami, ls projects, contact)...">
+          <input type="text" id="console-input" autocomplete="off" spellcheck="false" placeholder="type a command (help, whoami, ls projects, contact)...">
         </div>
       </div>
     `;
@@ -2347,10 +2509,10 @@
     const copyBtn = document.getElementById('copy-email-btn');
     copyBtn.addEventListener('click', () => {
       copyText(CONFIG.email).then(() => {
-        copyBtn.textContent = '[ COPIED ✓ ]';
+        copyBtn.textContent = 'Copied ✓';
         copyBtn.classList.add('copied');
         setTimeout(() => {
-          copyBtn.textContent = '[ COPY EMAIL ]';
+          copyBtn.textContent = 'Copy Email';
           copyBtn.classList.remove('copied');
         }, 1800);
       });
@@ -2391,7 +2553,7 @@
       } else if (lower === 'whoami') {
         printLine(`${CONFIG.name} (@${CONFIG.handle}) — ${CONFIG.role}`, 'bright');
         printLine('Focus  : Full-stack systems, high-craft UIs & developer tooling.', 'muted');
-        printLine(`Base   : ${CONFIG.location} | Status: Open to select roles & collaborations.`, 'muted');
+        printLine(`Base   : ${CONFIG.location} | Status: ● Open to select roles & collaborations.`, 'success');
       } else if (lower === 'ls projects' || lower === 'ls' || lower === 'ls -la' || lower === 'projects') {
         printLine('total 4 featured repositories:', 'muted');
         PROJECTS.forEach(p => {
@@ -2400,7 +2562,7 @@
       } else if (lower === 'contact') {
         printLine(`  GitHub   : ${CONFIG.githubUrl}`);
         printLine(`  LinkedIn : ${CONFIG.linkedinUrl}`);
-        printLine(`  Email    : ${CONFIG.email}  (copied to clipboard ✓)`, 'bright');
+        printLine(`  Email    : ${CONFIG.email}  (copied to clipboard ✓)`, 'success');
         copyText(CONFIG.email);
       } else if (lower === 'skills') {
         SKILL_TREE.forEach(g => {
@@ -2412,7 +2574,7 @@
           });
         });
       } else if (lower === 'about') {
-        printLine('Yanis builds fast, minimalist software — from Rust/Go systems to 60fps web UIs.', 'muted');
+        printLine('Yanis builds fast, refined software — from Rust/Go systems to 60fps web UIs.', 'muted');
       } else if (lower === 'replay') {
         openSection('home');
         triggerIntroReplay();
@@ -2524,6 +2686,12 @@
 
   statusPromptTrigger.addEventListener('click', () => {
     openSection('contact', { focusShell: true });
+  });
+  statusPromptTrigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openSection('contact', { focusShell: true });
+    }
   });
 
   window.addEventListener('keydown', (e) => {

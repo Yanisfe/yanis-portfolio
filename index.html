@@ -1,0 +1,2175 @@
+<!-- VibeCodingArt | Category: Portfolio / Monochrome ASCII Art | Prompt: "Personal portfolio website for Yanis (Software Developer) featuring a full-viewport animated monochrome ASCII Yanis & cherubs centerpiece and terminal UI" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanis — Software Developer</title>
+<style>
+  :root {
+    --bg-pitch: #000000;
+    --glass: rgba(8, 8, 12, 0.72);
+    --glass-card: rgba(14, 14, 20, 0.62);
+    --text-primary: #f5f5f7;
+    --text-muted: #8e8e9a;
+    --text-dim: #4c4c57;
+    --border: rgba(245, 245, 247, 0.18);
+    --border-strong: rgba(245, 245, 247, 0.42);
+    --glow: 0 0 8px rgba(245, 245, 247, 0.48);
+    --glow-soft: 0 0 14px rgba(245, 245, 247, 0.22);
+    --font-mono: 'Courier New', Consolas, Monaco, 'Liberation Mono', monospace;
+    --top-h: 48px;
+    --bot-h: 40px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-pitch);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  ::selection {
+    background: var(--text-primary);
+    color: var(--bg-pitch);
+  }
+
+  /* ─── FULL-VIEWPORT 3D PARALLAX ASCII MATRIX STAGE ─── */
+  #stage {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-pitch);
+    perspective: 1200px;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  #ascii-parallax {
+    position: absolute;
+    inset: -36px;
+    transform-style: preserve-3d;
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #ascii-stage-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: opacity 0.35s ease, filter 0.35s ease;
+  }
+
+  body.modal-open #ascii-stage-canvas {
+    opacity: 0.4;
+    filter: blur(1.4px);
+  }
+
+  /* Gentle edge vignette */
+  #vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0) 46%,
+      rgba(0, 0, 0, 0.38) 78%,
+      rgba(0, 0, 0, 0.86) 100%
+    );
+  }
+
+  /* Optional CRT scanlines overlay */
+  body.crt-enabled::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 1px,
+      rgba(0, 0, 0, 0.16) 2px,
+      rgba(255, 255, 255, 0.014) 3px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── TOP NAVIGATION BAR ─── */
+  .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--top-h);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: rgba(0, 0, 0, 0.64);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    letter-spacing: 0.12em;
+    font-size: 13px;
+    color: var(--text-primary);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand .glyph { color: var(--text-muted); }
+  .brand .name { font-weight: 700; text-shadow: var(--glow-soft); }
+  .brand .role { color: var(--text-muted); font-size: 12px; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: color 0.18s ease, text-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .nav-btn::before {
+    content: '[';
+    opacity: 0;
+    margin-right: 4px;
+    transition: opacity 0.18s ease;
+  }
+
+  .nav-btn::after {
+    content: ']';
+    opacity: 0;
+    margin-left: 4px;
+    transition: opacity 0.18s ease;
+  }
+
+  .nav-btn:hover {
+    color: var(--text-primary);
+    text-shadow: var(--glow-soft);
+  }
+
+  .nav-btn:hover::before,
+  .nav-btn:hover::after { opacity: 0.5; }
+
+  .nav-btn.active {
+    color: var(--text-primary);
+    text-shadow: var(--glow);
+    background: rgba(245, 245, 247, 0.06);
+  }
+
+  .nav-btn.active::before,
+  .nav-btn.active::after { opacity: 1; }
+
+  .top-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    display: inline-block;
+    color: var(--text-primary);
+    text-shadow: var(--glow);
+    animation: pulse-soft 2.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* ─── SUBTLE HERO FLOATING CAPTION ─── */
+  .hero-caption {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--bot-h) + 12px);
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: rgba(245, 245, 247, 0.44);
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+  }
+
+  body.modal-open .hero-caption { opacity: 0; }
+
+  /* ─── BOTTOM TERMINAL STATUS BAR ─── */
+  .status-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--bot-h);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    gap: 12px;
+  }
+
+  .status-prompt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+
+  .status-prompt:hover { color: var(--text-primary); }
+  .status-prompt .user { color: var(--text-primary); }
+  .status-prompt .cmd-live {
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cursor-block {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--text-primary);
+    box-shadow: var(--glow);
+    vertical-align: middle;
+    animation: blink 1.05s steps(1, end) infinite;
+  }
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  .status-keys {
+    color: var(--text-dim);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .status-keys span { color: var(--text-muted); }
+
+  .status-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .util-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .util-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    text-shadow: var(--glow-soft);
+    background: rgba(245, 245, 247, 0.06);
+  }
+
+  .util-btn.active-toggle {
+    color: var(--text-primary);
+    border-color: rgba(245, 245, 247, 0.34);
+  }
+
+  /* ─── TERMINAL OVERLAY MODAL ─── */
+  #modal-backdrop {
+    position: fixed;
+    inset: var(--top-h) 0 var(--bot-h) 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+
+  #modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #terminal-window {
+    width: min(880px, 100%);
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 1px rgba(245, 245, 247, 0.28);
+    transform: translateY(10px) scale(0.99);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    user-select: text;
+  }
+
+  #modal-backdrop.open #terminal-window {
+    transform: translateY(0) scale(1);
+  }
+
+  .term-frame-top,
+  .term-frame-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    background: rgba(4, 4, 8, 0.65);
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .term-frame-top {
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid rgba(245, 245, 247, 0.12);
+  }
+
+  .term-frame-bottom {
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-top: 1px solid rgba(245, 245, 247, 0.12);
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+
+  .frame-corner { color: var(--text-primary); opacity: 0.75; flex-shrink: 0; }
+
+  .frame-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(245, 245, 247, 0.25), rgba(245, 245, 247, 0.08), rgba(245, 245, 247, 0.25));
+    min-width: 12px;
+  }
+
+  .term-title { color: var(--text-primary); text-shadow: var(--glow-soft); white-space: nowrap; }
+
+  .term-close {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .term-close:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    text-shadow: var(--glow);
+    background: rgba(245, 245, 247, 0.08);
+  }
+
+  .term-body {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 20px 24px 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 245, 247, 0.28) transparent;
+  }
+
+  .term-body::-webkit-scrollbar { width: 6px; }
+  .term-body::-webkit-scrollbar-track { background: transparent; }
+  .term-body::-webkit-scrollbar-thumb { background: rgba(245, 245, 247, 0.22); }
+  .term-body::-webkit-scrollbar-thumb:hover { background: rgba(245, 245, 247, 0.42); }
+
+  .cmd-line {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(245, 245, 247, 0.14);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+  }
+
+  .cmd-line .prompt-prefix { color: var(--text-primary); opacity: 0.8; }
+  .cmd-line .typed-text { color: var(--text-primary); text-shadow: var(--glow-soft); }
+
+  .reveal-item {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+
+  .reveal-item.shown { opacity: 1; transform: translateY(0); }
+
+  .ascii-sec-title {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ascii-sec-title::before { content: '├─'; color: var(--text-dim); }
+  .ascii-sec-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(245, 245, 247, 0.12);
+  }
+
+  /* ─── ABOUT SECTION ─── */
+  .about-hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+    align-items: start;
+    margin-bottom: 16px;
+  }
+
+  .about-name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--text-primary);
+    text-shadow: var(--glow);
+    margin-bottom: 4px;
+  }
+
+  .about-role {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .about-bio {
+    color: rgba(245, 245, 247, 0.88);
+    font-size: 13px;
+    line-height: 1.72;
+    max-width: 62ch;
+  }
+
+  .about-badge-box {
+    border: 1px solid var(--border);
+    background: var(--glass-card);
+    padding: 12px 14px;
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--text-muted);
+    white-space: pre;
+  }
+
+  .about-badge-box .val { color: var(--text-primary); }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .focus-item {
+    border: 1px solid var(--border);
+    background: var(--glass-card);
+    padding: 11px 14px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .focus-item:hover {
+    border-color: var(--border-strong);
+    background: rgba(245, 245, 247, 0.05);
+  }
+
+  .focus-item .f-head {
+    color: var(--text-primary);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .focus-item .f-head::before { content: '▸ '; color: var(--text-muted); }
+  .focus-item p { color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .stat-cell {
+    border: 1px solid var(--border);
+    background: var(--glass-card);
+    padding: 10px 12px;
+  }
+
+  .stat-label { font-size: 10px; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 4px; }
+  .stat-value { font-size: 15px; font-weight: 700; color: var(--text-primary); text-shadow: var(--glow-soft); }
+
+  /* ─── PROJECTS SECTION ─── */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .filter-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+
+  .filter-btn.active {
+    background: var(--text-primary);
+    color: var(--bg-pitch);
+    border-color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .project-card {
+    border: 1px solid var(--border);
+    background: var(--glass-card);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-strong);
+    background: rgba(245, 245, 247, 0.055);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  .project-card.hidden { display: none; }
+
+  .proj-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(245, 245, 247, 0.1);
+    padding-bottom: 7px;
+  }
+
+  .proj-cat { color: var(--text-primary); opacity: 0.82; letter-spacing: 0.08em; }
+
+  .proj-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-primary);
+    text-shadow: var(--glow-soft);
+    margin: 4px 0 2px;
+    min-height: 24px;
+  }
+
+  .proj-desc { font-size: 12px; color: var(--text-muted); line-height: 1.58; }
+
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+  .proj-tag {
+    font-size: 10px;
+    color: rgba(245, 245, 247, 0.78);
+    border: 1px solid rgba(245, 245, 247, 0.16);
+    padding: 2px 6px;
+    letter-spacing: 0.06em;
+  }
+
+  .proj-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(245, 245, 247, 0.12);
+    font-size: 11px;
+  }
+
+  .proj-metric { color: var(--text-dim); }
+  .proj-links { display: flex; gap: 10px; }
+
+  .ascii-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    padding: 2px 5px;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+  }
+
+  .ascii-link:hover {
+    border-color: var(--border-strong);
+    text-shadow: var(--glow);
+    background: rgba(245, 245, 247, 0.08);
+  }
+
+  /* ─── SKILLS SECTION ─── */
+  .skills-tree {
+    font-size: 13px;
+    line-height: 1.78;
+    border: 1px solid var(--border);
+    background: var(--glass-card);
+    padding: 16px 18px;
+  }
+
+  .tree-root {
+    color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-shadow: var(--glow-soft);
+    margin-bottom: 4px;
+  }
+
+  .tree-branch { color: var(--text-primary); margin-top: 6px; letter-spacing: 0.06em; }
+  .tree-glyph { color: var(--text-dim); white-space: pre; }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: minmax(170px, 1.15fr) auto 44px;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 6px;
+    margin: 0 -6px;
+    cursor: default;
+    transition: background 0.14s ease;
+  }
+
+  .skill-row:hover { background: rgba(245, 245, 247, 0.07); }
+
+  .skill-name {
+    color: rgba(245, 245, 247, 0.9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .skill-bar {
+    font-family: var(--font-mono);
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    text-shadow: var(--glow-soft);
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .skill-bar .empty { color: var(--text-dim); text-shadow: none; }
+  .skill-pct { text-align: right; color: var(--text-muted); font-size: 12px; }
+
+  .skill-inspector {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    background: rgba(4, 4, 8, 0.7);
+    padding: 9px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-inspector .insp-tag { color: var(--text-primary); flex-shrink: 0; }
+
+  /* ─── CONTACT & INTERACTIVE TERMINAL CONSOLE ─── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .contact-card {
+    border: 1px solid var(--border);
+    background: var(--glass-card);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .contact-card:hover {
+    border-color: var(--border-strong);
+    background: rgba(245, 245, 247, 0.05);
+  }
+
+  .c-label { font-size: 10px; letter-spacing: 0.16em; color: var(--text-muted); }
+  .c-value { font-size: 12px; color: var(--text-primary); word-break: break-all; }
+
+  .c-action {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 4px 9px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.16s ease;
+  }
+
+  .c-action:hover,
+  .c-action.copied {
+    background: var(--text-primary);
+    color: var(--bg-pitch);
+    border-color: var(--text-primary);
+  }
+
+  .console-shell {
+    border: 1px solid var(--border);
+    background: rgba(3, 3, 6, 0.85);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .console-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 7px 12px;
+    border-bottom: 1px solid rgba(245, 245, 247, 0.12);
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(245, 245, 247, 0.03);
+  }
+
+  .quick-cmds { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .q-cmd {
+    background: transparent;
+    border: 1px solid rgba(245, 245, 247, 0.16);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .q-cmd:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    background: rgba(245, 245, 247, 0.08);
+  }
+
+  .console-output {
+    height: 195px;
+    overflow-y: auto;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.62;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 245, 247, 0.24) transparent;
+  }
+
+  .console-output::-webkit-scrollbar { width: 5px; }
+  .console-output::-webkit-scrollbar-thumb { background: rgba(245, 245, 247, 0.2); }
+
+  .con-line { white-space: pre-wrap; word-break: break-word; margin-bottom: 3px; }
+  .con-line.cmd-echo { color: var(--text-primary); margin-top: 6px; }
+  .con-line.muted { color: var(--text-muted); }
+  .con-line.bright { color: var(--text-primary); text-shadow: var(--glow-soft); }
+
+  .console-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-top: 1px solid rgba(245, 245, 247, 0.14);
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .console-prompt { color: var(--text-primary); font-size: 12px; white-space: nowrap; }
+
+  #console-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    caret-color: var(--text-primary);
+  }
+
+  #console-input::placeholder { color: var(--text-dim); }
+
+  /* ─── RESPONSIVE DESIGN ─── */
+  @media (max-width: 820px) {
+    .brand .role, .top-meta, .status-keys { display: none; }
+    .about-hero { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projects-grid, .focus-grid, .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 580px) {
+    :root { --top-h: 52px; --bot-h: 42px; }
+    .top-bar { padding: 0 10px; gap: 6px; }
+    .brand .glyph { display: none; }
+    .nav-links { gap: 0; }
+    .nav-btn { font-size: 10px; letter-spacing: 0.06em; padding: 6px 5px; }
+    .nav-btn::before, .nav-btn::after { display: none; }
+    .nav-btn.active { border-bottom-color: var(--text-primary); }
+    #modal-backdrop { padding: 10px; }
+    .term-body { padding: 14px 14px 18px; }
+    .skill-row { grid-template-columns: minmax(110px, 1fr) auto 36px; gap: 6px; font-size: 11px; }
+    .skill-bar { font-size: 10px; letter-spacing: 0; }
+    .status-bar { padding: 0 10px; font-size: 11px; }
+    .hero-caption { font-size: 9px; letter-spacing: 0.14em; }
+  }
+</style>
+</head>
+<body class="crt-enabled">
+
+  <!-- Full-viewport 3D parallax pure ASCII matrix stage -->
+  <div id="stage">
+    <div id="ascii-parallax">
+      <canvas id="ascii-stage-canvas" aria-label="Monochrome ASCII art of Yanis with winged cherubs"></canvas>
+    </div>
+  </div>
+
+  <!-- Soft edge vignette -->
+  <div id="vignette"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-bar">
+    <a class="brand" id="brand-home" href="#home" aria-label="Return to Home">
+      <span class="glyph">┌─</span>
+      <span class="name">YANIS</span>
+      <span class="role">// SOFTWARE DEVELOPER</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-section="home">HOME</button>
+      <button class="nav-btn" data-section="about">ABOUT</button>
+      <button class="nav-btn" data-section="projects">PROJECTS</button>
+      <button class="nav-btn" data-section="skills">SKILLS</button>
+      <button class="nav-btn" data-section="contact">CONTACT</button>
+    </nav>
+
+    <div class="top-meta">
+      <span id="live-clock">00:00:00</span>
+      <span><span class="status-dot">●</span> ONLINE</span>
+    </div>
+  </header>
+
+  <!-- Minimal unobtrusive hero caption -->
+  <div class="hero-caption">· SOFTWARE DEVELOPER — PRESS [1–5] OR SELECT MODULE ·</div>
+
+  <!-- Terminal Overlay Window -->
+  <div id="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <section id="terminal-window">
+      <div class="term-frame-top">
+        <span class="frame-corner">┌─</span>
+        <span class="term-title" id="term-title">~/yanis/about.txt</span>
+        <span class="frame-line"></span>
+        <button class="term-close" id="term-close-btn" title="Close (ESC)">[ESC ×]</button>
+        <span class="frame-corner">─┐</span>
+      </div>
+
+      <div class="term-body" id="term-body"></div>
+
+      <div class="term-frame-bottom">
+        <span class="frame-corner">└─</span>
+        <span id="term-footer-meta">UTF-8 │ MONOCHROME │ 60FPS</span>
+        <span class="frame-line"></span>
+        <span>[←/→] SWITCH</span>
+        <span class="frame-corner">─┘</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Terminal Status Bar -->
+  <footer class="status-bar">
+    <div class="status-prompt" id="status-prompt-trigger" title="Open interactive terminal">
+      <span class="user">yanis@portfolio:~$</span>
+      <span class="cmd-live" id="status-cmd-live">idle</span>
+      <span class="cursor-block" aria-hidden="true"></span>
+    </div>
+
+    <div class="status-keys">
+      <span>[1-5]</span> NAV &nbsp; <span>[ESC]</span> HOME &nbsp; <span>[T]</span> SHELL
+    </div>
+
+    <div class="status-controls">
+      <button class="util-btn active-toggle" id="crt-toggle-btn" title="Toggle CRT scanlines">[CRT:ON]</button>
+    </div>
+  </footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     PORTFOLIO CONFIGURATION
+     ========================================================================= */
+  const CONFIG = {
+    name: 'YANIS',
+    handle: 'yanis',
+    role: 'Software Developer',
+    location: 'Remote / EU',
+    email: 'yanis@yanis.dev',
+    githubUrl: 'https://github.com/yanis',
+    githubLabel: 'github.com/yanis',
+    linkedinUrl: 'https://linkedin.com/in/yanis',
+    linkedinLabel: 'linkedin.com/in/yanis'
+  };
+
+  /* =========================================================================
+     CENTERPIECE 100x55 ASCII ARTWORK (YANIS & WINGED CHERUBS)
+     ========================================================================= */
+  const ASCII_ART_RAW = [
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '--------------------------------------------------------------------------------------#+------------',
+    '------------------------------------------------------------------------------------+*#*------------',
+    '-----------------------------------------------------------------------------------*#+*=------------',
+    '---------------------------------------------------------------------------------+##*%*+------------',
+    '-------------------------------------------------------------------------=***+#*#*###*#-------------',
+    '-------------------------------------------------------------------------=#%%%*=***##%*-------------',
+    '-------------------------------------------------------------------------+=-=*+=#*+++*--------------',
+    '--------------------------------------------------------------------=*#*%#%+-=%#*+=*+*=-------------',
+    '----------------------------------------------=------------------+*=----++==#%-**=-=+%**+++++*#+====',
+    '-----------------+%%##*%%%=----------------+%+=----------------*+*------#*+---=%++=-*++**+*#*==---=-',
+    '--------------=#*---------#%-------------*%+------------------+=-----+=-+=-=+*#*#*#*==*****+=++***%#',
+    '-------------#+-----------=%%-----------%%--------------------+=-=**#---------++##**#%**##*++++**#=-',
+    '------------*=------------=%%---------+%%----------------------%---*--------*%+--*-=**%#*##*==------',
+    '------------*=-----------=%%*--------*%%-----------------------+#---#------*%%%---*=-**+#-----------',
+    '------------*=----------=%%#--------#%#-------------------------++--=+=-----+*=----*%==-------------',
+    '-------------+%*+*#+---*%%#--------#%%---------------------------+=--+**----=-----%%%---------------',
+    '----------------------%%%+--------%%%=-----=#%%%+=#%#----#%%+=%%%%%*+*+-=%%%-----+%%----------------',
+    '--------------------+%%%=--------#%%=---=#%%+---*%%#----%%%%%+--#%%***#=%%#-----#+*%#---------------',
+    '-------------------*%%%--------+%%%=---#%%=----+%%*----%%%#=---%%%=---+%%*----*%---%%*----%=--------',
+    '------------------=%%%-------=%%%%*---%%%=----*%%+----%%%----=%%%----#%%*---#%%*=--#%%=-+%----------',
+    '------------------%%%=-----+%#*%%#---*%%=---=%%%+---+%%%----=%%#---*%%%+--+%%#----=%%--*+-----------',
+    '------**==-==*=---*%%*#**%%+-+%%%----#%%*-+%%%%%--#%%%#-----#%%%%%*-%%%%%%=-*%*=*%%%*-==------------',
+    '-----###**=---=*---=#-=#=---+%%%-----=%%%%*-+%%%%*+%%%-------*%#=----++=-----------*--+=------------',
+    '----*#==++-=+=-=----+-==---#%%#---------------------------------------------------++--++------------',
+    '----##*-*+*%++*-----+-=+-+%%%+-----------------------------------------------------#+---+*---**#=#+*',
+    '----*#%*#*-*=%--*#**=--*%%%*-------------------------------------------------------=*+----***--=+*+*',
+    '----=%*==-+++*-+=--=--+%%+-----------------------------------------------------------**----=--++#+-*',
+    '-----=++##=**=-------%#+=+*+---------------------------------------------------------+#+-----%*+==-+',
+    '-------=#*=***---=#*-=--%%*==+*=*+-------------------------------------------------*=-----=+*#-+%**%',
+    '--------*=*+++***==-=--+#------++=+----------------------------------------------*=----+#*+=+****+**',
+    '--------+****#**#++*----------++=-=#------------------------------------------=*#+---*###*#%#*=+++=*',
+    '--------=*+#*****%=+=-------=###*--+%--------------------------------------***+------##*%%%###+#+==*',
+    '----------**#*++#*##*+*=+#++---+#=--*+-----------------------------------*+----------#*###*##**%=++-',
+    '-----------=*#**+#+**#%+=--------*+--++---------------------------------*--+=--=-----+=**#*#*+%%=---',
+    '---------------=#%*******%---------*=---+#-----------------------------#=---###*---+#+-+#=*#**------',
+    '-------------------=+++++*#=--------+++++-----------------------------+--=++-*+-=#++++==+*+*%-------',
+    '---------------------------------------------------------------------==-=*---*+--*#-----*++*+-------',
+    '--------------------------------------------------------------------*=-++----*------*#+-#+++--------',
+    '------------------------------------------------------------------*+-++*------*+====--*-*=*+--------',
+    '------------------------------------------------------------------#%+--------------+=+--=#+=--------',
+    '-----------------------------------------------------------------------------------=+#---**---------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------',
+    '----------------------------------------------------------------------------------------------------'
+  ];
+
+  /* =========================================================================
+     PORTFOLIO DATA
+     ========================================================================= */
+  const PROJECTS = [
+    {
+      id: '01',
+      title: 'NOCTURNE DB',
+      category: 'SYSTEMS',
+      desc: 'Embedded log-structured key-value storage engine featuring crash-safe WAL compaction, zero-copy snapshots, and deterministic benchmarks.',
+      stack: ['Rust', 'LSM-Tree', 'WAL', 'io_uring'],
+      metric: '0.38ms p99 read',
+      live: 'https://github.com/yanis/nocturne-db',
+      repo: 'https://github.com/yanis/nocturne-db'
+    },
+    {
+      id: '02',
+      title: 'MONOLITH UI',
+      category: 'WEB',
+      desc: 'Zero-dependency monochrome component & terminal layout toolkit engineered for crisp keyboard navigation and locked 60fps canvas motion.',
+      stack: ['TypeScript', 'Canvas 2D', 'CSS Grid', 'A11y'],
+      metric: '4.2KB gzipped',
+      live: 'https://github.com/yanis/monolith-ui',
+      repo: 'https://github.com/yanis/monolith-ui'
+    },
+    {
+      id: '03',
+      title: 'SPECTER TRACE',
+      category: 'AI / TOOLS',
+      desc: 'Real-time distributed latency profiler that streams OpenTelemetry spans, flags regression anomalies, and renders live ASCII flamegraphs.',
+      stack: ['Go', 'Python', 'OpenTelemetry', 'WebSockets'],
+      metric: '120k spans/sec',
+      live: 'https://github.com/yanis/specter-trace',
+      repo: 'https://github.com/yanis/specter-trace'
+    },
+    {
+      id: '04',
+      title: 'VELVET CLI',
+      category: 'CLI',
+      desc: 'Keyboard-first developer workflow orchestrator unifying parallel builds, ephemeral SSH tunnels, and structured log tailing in one binary.',
+      stack: ['Go', 'TUI', 'SSH', 'YAML'],
+      metric: 'Single 6MB binary',
+      live: 'https://github.com/yanis/velvet-cli',
+      repo: 'https://github.com/yanis/velvet-cli'
+    }
+  ];
+
+  const SKILL_TREE = [
+    {
+      branch: 'languages/',
+      items: [
+        { name: 'TypeScript / JS', pct: 95, note: 'Strict typing, modern runtimes, full-stack systems & browser tooling.' },
+        { name: 'Rust', pct: 86, note: 'Memory-safe systems software, CLI utilities, async networking & WASM.' },
+        { name: 'Go', pct: 88, note: 'High-concurrency backend services, telemetry pipelines & developer CLIs.' },
+        { name: 'Python', pct: 84, note: 'Automation, data processing, scripting & AI workflow integration.' }
+      ]
+    },
+    {
+      branch: 'interfaces/',
+      items: [
+        { name: 'React / Next.js', pct: 92, note: 'Component architecture, state management & high-craft editorial UIs.' },
+        { name: 'Canvas / Motion', pct: 85, note: '60fps procedural rendering, custom shaders, ASCII engines & parallax.' },
+        { name: 'Design Systems', pct: 90, note: 'Accessible keyboard-first primitives, typography rhythm & micro-interactions.' }
+      ]
+    },
+    {
+      branch: 'infrastructure/',
+      items: [
+        { name: 'PostgreSQL / Redis', pct: 89, note: 'Query tuning, indexing strategies, caching layers & event queues.' },
+        { name: 'Docker / Linux / CI', pct: 87, note: 'Reproducible builds, container hardening, observability & zero-downtime deploys.' },
+        { name: 'APIs / Distributed', pct: 91, note: 'REST, gRPC, WebSockets, rate-limiting & fault-tolerant service design.' }
+      ]
+    }
+  ];
+
+  /* =========================================================================
+     DOM REFERENCES
+     ========================================================================= */
+  const body = document.body;
+  const asciiParallax = document.getElementById('ascii-parallax');
+  const stageCanvas = document.getElementById('ascii-stage-canvas');
+  const ctx = stageCanvas.getContext('2d', { alpha: false });
+  const crtToggleBtn = document.getElementById('crt-toggle-btn');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const termTitle = document.getElementById('term-title');
+  const termBody = document.getElementById('term-body');
+  const termFooterMeta = document.getElementById('term-footer-meta');
+  const termCloseBtn = document.getElementById('term-close-btn');
+  const statusCmdLive = document.getElementById('status-cmd-live');
+  const statusPromptTrigger = document.getElementById('status-prompt-trigger');
+  const brandHome = document.getElementById('brand-home');
+  const liveClock = document.getElementById('live-clock');
+  const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
+
+  let activeSection = 'home';
+  let activeProjectFilter = 'ALL';
+  let typewriterTimer = null;
+  let consoleHistory = [];
+  let historyIdx = -1;
+
+  /* =========================================================================
+     CRT TOGGLE & LIVE CLOCK
+     ========================================================================= */
+  function toggleCRT() {
+    const enabled = body.classList.toggle('crt-enabled');
+    crtToggleBtn.textContent = enabled ? '[CRT:ON]' : '[CRT:OFF]';
+    crtToggleBtn.classList.toggle('active-toggle', enabled);
+    return enabled;
+  }
+  crtToggleBtn.addEventListener('click', toggleCRT);
+
+  function updateClock() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    liveClock.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* =========================================================================
+     PURE MONOCHROME ASCII MATRIX ENGINE (60FPS, GRID-LOCKED)
+     - Dim '-' extended across full viewport
+     - Density-shaded '=+*#%' Yanis & cherubs centerpiece auto-scaled uncropped
+     - Living shimmer + 3D parallax tilt + soft mouse hover glow/ripple
+     - Grid-locked ambient twinkles ('·', '°', '+') in outer '-' cells
+     ========================================================================= */
+  const ART_COLS = ASCII_ART_RAW[0].length; // 100
+  const ART_ROWS = ASCII_ART_RAW.length;    // 55
+  const ART_ACTIVE_ROWS = 41;               // rows 7..47 carry the artwork
+
+  // Character luminance shading table: silver -> glowing pure white
+  const SHADE_MAP = {
+    '=': { r: 175, g: 175, b: 190, a: 0.42, glow: 0 },
+    '+': { r: 208, g: 208, b: 220, a: 0.62, glow: 0 },
+    '*': { r: 235, g: 235, b: 243, a: 0.80, glow: 0.12 },
+    '#': { r: 248, g: 248, b: 253, a: 0.93, glow: 0.28 },
+    '%': { r: 255, g: 255, b: 255, a: 1.00, glow: 0.42 }
+  };
+
+  // Pre-extract non-dash artwork cells for fast 60fps rendering
+  const artCells = [];
+  const artCellLookup = new Set();
+  for (let r = 0; r < ART_ROWS; r++) {
+    const line = ASCII_ART_RAW[r];
+    for (let c = 0; c < ART_COLS; c++) {
+      const ch = line[c];
+      if (ch !== '-' && SHADE_MAP[ch]) {
+        artCells.push({
+          ac: c,
+          ar: r,
+          ch,
+          shade: SHADE_MAP[ch],
+          phase: c * 0.13 + r * 0.19 + ((c * 17 + r * 31) % 23) * 0.11,
+          speed: 0.85 + ((c * 7 + r * 13) % 11) * 0.07
+        });
+        artCellLookup.add(`${c},${r}`);
+      }
+    }
+  }
+
+  const TWINKLE_CHARS = ['·', '°', '+'];
+  let twinkles = [];
+  let clickRipples = [];
+
+  // Cached static background '-' grid canvas (rebuilt only on resize)
+  const bgGridCanvas = document.createElement('canvas');
+  const bgGridCtx = bgGridCanvas.getContext('2d', { alpha: false });
+
+  const OVERDRAW = 36; // matches #ascii-parallax inset: -36px
+  let vw = window.innerWidth;
+  let vh = window.innerHeight;
+  let cw = vw + OVERDRAW * 2;
+  let ch = vh + OVERDRAW * 2;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  let fontSize = 12;
+  let cellW = 7.2;
+  let cellH = 13;
+  let gridCols = 140;
+  let gridRows = 60;
+  let originX = 0;
+  let originY = 0;
+  let artOffsetCol = 0;
+  let artOffsetRow = 0;
+  let fontSpec = '12px "Courier New", Consolas, monospace';
+
+  const pointer = {
+    nx: 0, ny: 0,      // normalized -1..1
+    tx: 0, ty: 0,      // smoothed normalized
+    cx: -9999, cy: -9999, // canvas-space coordinates
+    active: false
+  };
+
+  function isOuterCell(gc, gr) {
+    const ac = gc - artOffsetCol;
+    const ar = gr - artOffsetRow;
+    if (ac < 0 || ac >= ART_COLS || ar < 0 || ar >= ART_ROWS) return true;
+    return !artCellLookup.has(`${ac},${ar}`);
+  }
+
+  function spawnTwinkle() {
+    for (let tries = 0; tries < 18; tries++) {
+      const gc = Math.floor(Math.random() * gridCols);
+      const gr = Math.floor(Math.random() * gridRows);
+      if (isOuterCell(gc, gr)) {
+        return {
+          gc,
+          gr,
+          char: TWINKLE_CHARS[Math.floor(Math.random() * TWINKLE_CHARS.length)],
+          age: Math.random() * 0.6,
+          dur: 2.2 + Math.random() * 3.4,
+          peak: 0.28 + Math.random() * 0.36
+        };
+      }
+    }
+    return null;
+  }
+
+  function buildStaticDashGrid() {
+    bgGridCanvas.width = Math.floor(cw * dpr);
+    bgGridCanvas.height = Math.floor(ch * dpr);
+    bgGridCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    bgGridCtx.fillStyle = '#000000';
+    bgGridCtx.fillRect(0, 0, cw, ch);
+
+    bgGridCtx.font = fontSpec;
+    bgGridCtx.textAlign = 'center';
+    bgGridCtx.textBaseline = 'middle';
+    bgGridCtx.fillStyle = 'rgba(245, 245, 247, 0.085)';
+
+    for (let gr = 0; gr < gridRows; gr++) {
+      const y = originY + gr * cellH;
+      const ar = gr - artOffsetRow;
+      for (let gc = 0; gc < gridCols; gc++) {
+        const ac = gc - artOffsetCol;
+        if (ac >= 0 && ac < ART_COLS && ar >= 0 && ar < ART_ROWS && artCellLookup.has(`${ac},${ar}`)) {
+          continue; // leave pitch-black slot for dynamic artwork glyph
+        }
+        const x = originX + gc * cellW;
+        bgGridCtx.fillText('-', x, y);
+      }
+    }
+  }
+
+  function resizeStage() {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    cw = vw + OVERDRAW * 2;
+    ch = vh + OVERDRAW * 2;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    stageCanvas.width = Math.floor(cw * dpr);
+    stageCanvas.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Measure monospace width ratio accurately
+    ctx.font = '100px "Courier New", Consolas, monospace';
+    const charRatio = ctx.measureText('M').width / 100;
+
+    // Fit entire 100x41 active Yanis & cherubs art uncropped between top & bottom bars
+    const topH = vw <= 580 ? 52 : 48;
+    const botH = vw <= 580 ? 42 : 40;
+    const safeW = vw * 0.92;
+    const safeH = Math.max(220, vh - topH - botH - 28) * 0.94;
+
+    const lineHeightFactor = 1.08;
+    const byW = safeW / (ART_COLS * charRatio);
+    const byH = safeH / ((ART_ACTIVE_ROWS + 3) * lineHeightFactor);
+
+    fontSize = Math.max(5.4, Math.min(20, Math.min(byW, byH)));
+    fontSpec = `${fontSize.toFixed(2)}px "Courier New", Consolas, monospace`;
+    cellW = fontSize * charRatio;
+    cellH = fontSize * lineHeightFactor;
+
+    // Extend full '-' grid cleanly across entire overdrawn canvas
+    gridCols = Math.ceil(cw / cellW) + 2;
+    gridRows = Math.ceil(ch / cellH) + 2;
+
+    // Center the artwork visually between top bar and bottom bar
+    const visualCenterX = cw * 0.5;
+    const visualCenterY = OVERDRAW + topH + (vh - topH - botH) * 0.5;
+
+    // Visual center of the 100x55 art (active rows 7..47 -> row center 27.0)
+    const artCenterCol = (ART_COLS - 1) * 0.5;
+    const artCenterRow = 27.0;
+
+    artOffsetCol = Math.floor(gridCols * 0.5 - artCenterCol);
+    artOffsetRow = Math.floor(gridRows * 0.5 - artCenterRow);
+
+    originX = visualCenterX - (artOffsetCol + artCenterCol) * cellW;
+    originY = visualCenterY - (artOffsetRow + artCenterRow) * cellH;
+
+    // Pre-cache static faint '-' matrix
+    buildStaticDashGrid();
+
+    // Re-seed grid-locked ambient twinkles
+    const twinkleCount = Math.max(26, Math.min(64, Math.floor((gridCols * gridRows) / 140)));
+    twinkles = [];
+    for (let i = 0; i < twinkleCount; i++) {
+      const t = spawnTwinkle();
+      if (t) {
+        t.age = Math.random() * t.dur;
+        twinkles.push(t);
+      }
+    }
+  }
+
+  window.addEventListener('resize', resizeStage);
+  resizeStage();
+
+  window.addEventListener('mousemove', (e) => {
+    pointer.nx = (e.clientX / vw) * 2 - 1;
+    pointer.ny = (e.clientY / vh) * 2 - 1;
+    pointer.cx = e.clientX + OVERDRAW;
+    pointer.cy = e.clientY + OVERDRAW;
+    pointer.active = true;
+  }, { passive: true });
+
+  window.addEventListener('mouseleave', () => {
+    pointer.nx = 0;
+    pointer.ny = 0;
+    pointer.active = false;
+  });
+
+  window.addEventListener('click', (e) => {
+    if (activeSection !== 'home') return;
+    if (e.target.closest('header, footer')) return;
+    clickRipples.push({
+      x: e.clientX + OVERDRAW,
+      y: e.clientY + OVERDRAW,
+      radius: 0,
+      maxRadius: Math.min(vw, vh) * 0.52,
+      alpha: 1
+    });
+  });
+
+  let lastNow = performance.now();
+  let elapsed = 0;
+
+  function renderFrame(now) {
+    const dt = Math.min(0.05, (now - lastNow) / 1000);
+    lastNow = now;
+    elapsed += dt;
+
+    // Smooth 3D parallax tilt with subtle idle float
+    const idleX = Math.sin(elapsed * 0.45) * 0.14;
+    const idleY = Math.cos(elapsed * 0.36) * 0.12;
+    const goalX = pointer.active ? pointer.nx : idleX;
+    const goalY = pointer.active ? pointer.ny : idleY;
+
+    pointer.tx += (goalX - pointer.tx) * 0.065;
+    pointer.ty += (goalY - pointer.ty) * 0.065;
+
+    const rotY = pointer.tx * 5.0;
+    const rotX = -pointer.ty * 4.0;
+    const shiftX = -pointer.tx * 14;
+    const shiftY = -pointer.ty * 10;
+
+    asciiParallax.style.transform =
+      `translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0) ` +
+      `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+    // 1. Blit pre-rendered faint '-' matrix in one fast GPU drawImage call
+    ctx.drawImage(bgGridCanvas, 0, 0, cw, ch);
+
+    ctx.font = fontSpec;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Update active click ripples
+    for (let i = clickRipples.length - 1; i >= 0; i--) {
+      const rp = clickRipples[i];
+      rp.radius += dt * 420;
+      rp.alpha = Math.max(0, 1 - rp.radius / rp.maxRadius);
+      if (rp.alpha <= 0.01) clickRipples.splice(i, 1);
+    }
+
+    // 2. Grid-locked ambient twinkles in outer '-' cells
+    for (let i = 0; i < twinkles.length; i++) {
+      const tw = twinkles[i];
+      tw.age += dt;
+      if (tw.age >= tw.dur) {
+        const fresh = spawnTwinkle();
+        if (fresh) {
+          fresh.age = 0;
+          twinkles[i] = fresh;
+        }
+        continue;
+      }
+
+      const norm = tw.age / tw.dur;
+      const env = Math.sin(norm * Math.PI); // smooth 0 -> 1 -> 0
+      const a = tw.peak * env;
+      if (a < 0.03) continue;
+
+      const x = originX + tw.gc * cellW;
+      const y = originY + tw.gr * cellH;
+
+      // Cleanly replace the underlying '-' cell in-place
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(x - cellW * 0.52, y - cellH * 0.52, cellW * 1.04, cellH * 1.04);
+
+      ctx.fillStyle = `rgba(245, 245, 247, ${a.toFixed(3)})`;
+      ctx.fillText(tw.char, x, y);
+    }
+
+    // 3. Soft mouse hover glow & subtle ripple over nearby '-' cells (hero mode)
+    const hoverRadius = Math.max(95, cellW * 15);
+    const hoverRadiusSq = hoverRadius * hoverRadius;
+
+    if (pointer.active && activeSection === 'home') {
+      const minC = Math.max(0, Math.floor((pointer.cx - hoverRadius - originX) / cellW));
+      const maxC = Math.min(gridCols - 1, Math.ceil((pointer.cx + hoverRadius - originX) / cellW));
+      const minR = Math.max(0, Math.floor((pointer.cy - hoverRadius - originY) / cellH));
+      const maxR = Math.min(gridRows - 1, Math.ceil((pointer.cy + hoverRadius - originY) / cellH));
+
+      for (let gr = minR; gr <= maxR; gr++) {
+        const y = originY + gr * cellH;
+        const dy = y - pointer.cy;
+        for (let gc = minC; gc <= maxC; gc++) {
+          if (!isOuterCell(gc, gr)) continue;
+          const x = originX + gc * cellW;
+          const dx = x - pointer.cx;
+          const dSq = dx * dx + dy * dy;
+          if (dSq >= hoverRadiusSq) continue;
+
+          const dist = Math.sqrt(dSq);
+          const falloff = 1 - dist / hoverRadius;
+          const wave = 0.5 + 0.5 * Math.sin(dist * 0.085 - elapsed * 5.2);
+          const glowA = 0.085 + falloff * falloff * (0.24 + wave * 0.14);
+
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(x - cellW * 0.5, y - cellH * 0.5, cellW, cellH);
+
+          const glyph = falloff > 0.72 && wave > 0.65 ? '+' : '-';
+          ctx.fillStyle = `rgba(245, 245, 247, ${glowA.toFixed(3)})`;
+          ctx.fillText(glyph, x, y);
+        }
+      }
+    }
+
+    // 4. Click ripple ring across outer '-' cells
+    for (let rIdx = 0; rIdx < clickRipples.length; rIdx++) {
+      const rp = clickRipples[rIdx];
+      const band = 26;
+      const outer = rp.radius + band;
+      const inner = Math.max(0, rp.radius - band);
+      const minC = Math.max(0, Math.floor((rp.x - outer - originX) / cellW));
+      const maxC = Math.min(gridCols - 1, Math.ceil((rp.x + outer - originX) / cellW));
+      const minR = Math.max(0, Math.floor((rp.y - outer - originY) / cellH));
+      const maxR = Math.min(gridRows - 1, Math.ceil((rp.y + outer - originY) / cellH));
+
+      for (let gr = minR; gr <= maxR; gr++) {
+        const y = originY + gr * cellH;
+        for (let gc = minC; gc <= maxC; gc++) {
+          if (!isOuterCell(gc, gr)) continue;
+          const x = originX + gc * cellW;
+          const dist = Math.hypot(x - rp.x, y - rp.y);
+          if (dist < inner || dist > outer) continue;
+          const ringStrength = (1 - Math.abs(dist - rp.radius) / band) * rp.alpha;
+          const a = 0.085 + ringStrength * 0.45;
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(x - cellW * 0.5, y - cellH * 0.5, cellW, cellH);
+          ctx.fillStyle = `rgba(245, 245, 247, ${a.toFixed(3)})`;
+          ctx.fillText(ringStrength > 0.55 ? '·' : '-', x, y);
+        }
+      }
+    }
+
+    // 5. Render the 100x55 Yanis & Cherubs ASCII artwork with density shading,
+    //    living shimmer, and soft mouse hover glow/ripple
+    const sweepWavePos = elapsed * 2.1;
+
+    for (let i = 0; i < artCells.length; i++) {
+      const cell = artCells[i];
+      const baseX = originX + (artOffsetCol + cell.ac) * cellW;
+      const baseY = originY + (artOffsetRow + cell.ar) * cellH;
+
+      let drawX = baseX;
+      let drawY = baseY;
+
+      // Living shimmer: organic breathing + gentle diagonal sheen across '=+*#%'
+      const localShimmer = Math.sin(elapsed * cell.speed + cell.phase) * 0.085;
+      const sheen = Math.pow(Math.max(0, Math.sin(cell.ac * 0.065 - cell.ar * 0.045 - sweepWavePos)), 6) * 0.16;
+      let boost = localShimmer + sheen;
+
+      // Mouse hover glow + gentle ripple displacement
+      if (pointer.active && activeSection === 'home') {
+        const dx = baseX - pointer.cx;
+        const dy = baseY - pointer.cy;
+        const dSq = dx * dx + dy * dy;
+        if (dSq < hoverRadiusSq && dSq > 0.01) {
+          const dist = Math.sqrt(dSq);
+          const f = 1 - dist / hoverRadius;
+          const ripple = Math.sin(dist * 0.09 - elapsed * 6.0);
+          const push = f * f * (1.8 + ripple * 1.4);
+          drawX += (dx / dist) * push;
+          drawY += (dy / dist) * push;
+          boost += f * 0.34;
+        }
+      }
+
+      // Click shockwave ripple through the artwork
+      for (let rIdx = 0; rIdx < clickRipples.length; rIdx++) {
+        const rp = clickRipples[rIdx];
+        const dx = baseX - rp.x;
+        const dy = baseY - rp.y;
+        const dist = Math.hypot(dx, dy);
+        const diff = Math.abs(dist - rp.radius);
+        if (diff < 32 && dist > 0.5) {
+          const strength = (1 - diff / 32) * rp.alpha;
+          drawX += (dx / dist) * strength * 3.2;
+          drawY += (dy / dist) * strength * 3.2;
+          boost += strength * 0.35;
+        }
+      }
+
+      const s = cell.shade;
+      const finalAlpha = Math.max(0.22, Math.min(1, s.a + boost));
+
+      // Subtle soft halo on peak glyphs ('#' and '%') or strongly hovered characters
+      const haloStrength = s.glow + (boost > 0.22 ? 0.24 : 0);
+      if (haloStrength > 0.22) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${(haloStrength * 0.22).toFixed(3)})`;
+        ctx.fillText(cell.ch, drawX + 0.6, drawY);
+        ctx.fillText(cell.ch, drawX - 0.6, drawY);
+      }
+
+      ctx.fillStyle = `rgba(${s.r}, ${s.g}, ${s.b}, ${finalAlpha.toFixed(3)})`;
+      ctx.fillText(cell.ch, drawX, drawY);
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  requestAnimationFrame(renderFrame);
+
+  /* =========================================================================
+     TYPEWRITER & GLITCH TEXT UTILITIES
+     ========================================================================= */
+  function runTypewriter(el, text, speed = 18) {
+    if (typewriterTimer) clearInterval(typewriterTimer);
+    el.textContent = '';
+    let i = 0;
+    typewriterTimer = setInterval(() => {
+      i++;
+      el.textContent = text.slice(0, i);
+      if (i >= text.length) {
+        clearInterval(typewriterTimer);
+        typewriterTimer = null;
+      }
+    }, speed);
+  }
+
+  function triggerStaggerReveal(container) {
+    const items = container.querySelectorAll('.reveal-item');
+    items.forEach((el, idx) => {
+      setTimeout(() => el.classList.add('shown'), 55 + idx * 55);
+    });
+  }
+
+  const SCRAMBLE_CHARS = '!#$%&*+/:;=?@[]^_~▓▒░';
+  function attachScrambleHover(el) {
+    const original = el.dataset.text || el.textContent;
+    el.dataset.text = original;
+    let rafId = null;
+
+    el.closest('.project-card').addEventListener('mouseenter', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      let iter = 0;
+      const step = () => {
+        el.textContent = original
+          .split('')
+          .map((ch, idx) => {
+            if (ch === ' ') return ' ';
+            if (idx < iter) return original[idx];
+            return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+          })
+          .join('');
+        iter += 0.45;
+        if (iter <= original.length) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          el.textContent = original;
+          rafId = null;
+        }
+      };
+      rafId = requestAnimationFrame(step);
+    });
+  }
+
+  function buildDensityBar(pct, width = 14) {
+    const filled = Math.round((pct / 100) * width);
+    const fullStr = '█'.repeat(Math.max(0, filled));
+    const emptyStr = '░'.repeat(Math.max(0, width - filled));
+    return `${fullStr}<span class="empty">${emptyStr}</span>`;
+  }
+
+  function animateSkillBars(container) {
+    const bars = container.querySelectorAll('.skill-bar');
+    bars.forEach((bar, i) => {
+      const target = Number(bar.dataset.pct);
+      let current = 0;
+      setTimeout(() => {
+        const tick = () => {
+          current += Math.max(2, (target - current) * 0.22);
+          if (current >= target - 0.5) {
+            bar.innerHTML = buildDensityBar(target);
+            return;
+          }
+          bar.innerHTML = buildDensityBar(Math.round(current));
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, 90 + i * 35);
+    });
+  }
+
+  /* =========================================================================
+     CLIPBOARD HELPER (WITH FILE:// FALLBACK)
+     ========================================================================= */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text) {
+    return new Promise((resolve) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      resolve();
+    });
+  }
+
+  /* =========================================================================
+     SECTION RENDERERS
+     ========================================================================= */
+  function renderAbout() {
+    termTitle.textContent = '~/yanis/about.txt';
+    termFooterMeta.textContent = 'PROFILE │ READ-ONLY │ UTF-8';
+    statusCmdLive.textContent = 'cat ~/yanis/about.txt';
+
+    termBody.innerHTML = `
+      <div class="cmd-line">
+        <span class="prompt-prefix">$</span>
+        <span class="typed-text" id="section-typed"></span>
+      </div>
+
+      <div class="about-hero reveal-item">
+        <div>
+          <div class="about-name">${CONFIG.name}</div>
+          <div class="about-role">SOFTWARE DEVELOPER // SYSTEMS &amp; WEB CRAFT</div>
+          <p class="about-bio">
+            I design and engineer fast, resilient software with an obsession for clean architecture
+            and pared-back aesthetics. From low-latency storage engines and developer CLIs to
+            monochrome web interfaces, I build tools that feel sharp, deliberate, and effortless to use.
+          </p>
+        </div>
+        <div class="about-badge-box">┌─ SYSTEM SPEC ────────┐
+│ USER   : <span class="val">yanis</span>       │
+│ ROLE   : <span class="val">SWE / Dev</span>   │
+│ BASE   : <span class="val">${CONFIG.location.padEnd(11)}</span> │
+│ STATUS : <span class="val">● AVAILABLE</span> │
+└──────────────────────┘</div>
+      </div>
+
+      <div class="ascii-sec-title reveal-item">FOCUS AREAS</div>
+      <div class="focus-grid reveal-item">
+        <div class="focus-item">
+          <div class="f-head">SYSTEMS ARCHITECTURE</div>
+          <p>Deterministic backends, high-throughput APIs, and fault-tolerant data pipelines.</p>
+        </div>
+        <div class="focus-item">
+          <div class="f-head">INTERFACE ENGINEERING</div>
+          <p>Precision-crafted, keyboard-first web applications with fluid 60fps interactions.</p>
+        </div>
+        <div class="focus-item">
+          <div class="f-head">DEVELOPER TOOLING</div>
+          <p>Zero-friction CLIs, telemetry profilers, and workflows that amplify engineering speed.</p>
+        </div>
+        <div class="focus-item">
+          <div class="f-head">PERFORMANCE CRAFT</div>
+          <p>Lean bundles, sub-millisecond hot paths, and minimal external dependencies.</p>
+        </div>
+      </div>
+
+      <div class="ascii-sec-title reveal-item">QUICK TELEMETRY</div>
+      <div class="stats-grid reveal-item">
+        <div class="stat-cell">
+          <div class="stat-label">EXPERIENCE</div>
+          <div class="stat-value">5+ YRS</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">SHIPPED</div>
+          <div class="stat-value">40+ BUILDS</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">CORE STACK</div>
+          <div class="stat-value">TS · RS · GO</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">UPTIME</div>
+          <div class="stat-value">99.98%</div>
+        </div>
+      </div>
+    `;
+
+    runTypewriter(document.getElementById('section-typed'), 'cat ~/yanis/about.txt --verbose');
+    triggerStaggerReveal(termBody);
+  }
+
+  function renderProjects() {
+    termTitle.textContent = '~/yanis/projects/';
+    termFooterMeta.textContent = `4 REPOSITORIES │ FILTER: ${activeProjectFilter}`;
+    statusCmdLive.textContent = 'ls -la ~/projects';
+
+    const categories = ['ALL', 'SYSTEMS', 'WEB', 'AI / TOOLS', 'CLI'];
+
+    termBody.innerHTML = `
+      <div class="cmd-line">
+        <span class="prompt-prefix">$</span>
+        <span class="typed-text" id="section-typed"></span>
+      </div>
+
+      <div class="filter-bar reveal-item" id="project-filters">
+        ${categories.map(cat => `
+          <button class="filter-btn ${activeProjectFilter === cat ? 'active' : ''}" data-filter="${cat}">
+            ${cat === 'ALL' ? 'ALL (4)' : cat}
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="projects-grid reveal-item" id="projects-grid">
+        ${PROJECTS.map(p => `
+          <article class="project-card ${activeProjectFilter !== 'ALL' && activeProjectFilter !== p.category ? 'hidden' : ''}" data-cat="${p.category}">
+            <div>
+              <div class="proj-top">
+                <span>┌─ ${p.id}</span>
+                <span class="proj-cat">[ ${p.category} ]</span>
+              </div>
+              <h3 class="proj-title" data-text="${p.title}">${p.title}</h3>
+              <p class="proj-desc">${p.desc}</p>
+            </div>
+            <div>
+              <div class="proj-tags">
+                ${p.stack.map(t => `<span class="proj-tag">${t}</span>`).join('')}
+              </div>
+              <div class="proj-footer">
+                <span class="proj-metric">· ${p.metric}</span>
+                <div class="proj-links">
+                  <a class="ascii-link" href="${p.live}" target="_blank" rel="noopener noreferrer">[ LIVE ↗ ]</a>
+                  <a class="ascii-link" href="${p.repo}" target="_blank" rel="noopener noreferrer">[ REPO ↗ ]</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    `;
+
+    runTypewriter(document.getElementById('section-typed'), 'ls -la ~/yanis/projects --interactive');
+    triggerStaggerReveal(termBody);
+
+    termBody.querySelectorAll('.proj-title').forEach(attachScrambleHover);
+
+    const filterBtns = termBody.querySelectorAll('.filter-btn');
+    const cards = termBody.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeProjectFilter = btn.dataset.filter;
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const match = activeProjectFilter === 'ALL' || card.dataset.cat === activeProjectFilter;
+          card.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+        termFooterMeta.textContent = `${visibleCount} SHOWN │ FILTER: ${activeProjectFilter}`;
+      });
+    });
+  }
+
+  function renderSkills() {
+    termTitle.textContent = '~/yanis/skills.tree';
+    termFooterMeta.textContent = '10 MODULES │ DENSITY BARS';
+    statusCmdLive.textContent = 'tree ~/skills --bars';
+
+    let treeHtml = `<div class="tree-root">~/yanis/skills</div>`;
+    SKILL_TREE.forEach((group, gIdx) => {
+      const isLastBranch = gIdx === SKILL_TREE.length - 1;
+      const branchConnector = isLastBranch ? '└── ' : '├── ';
+      const childPrefix = isLastBranch ? '    ' : '│   ';
+
+      treeHtml += `<div class="tree-branch"><span class="tree-glyph">${branchConnector}</span>${group.branch}</div>`;
+
+      group.items.forEach((item, iIdx) => {
+        const isLastItem = iIdx === group.items.length - 1;
+        const itemConnector = isLastItem ? '└── ' : '├── ';
+        treeHtml += `
+          <div class="skill-row" data-skill="${item.name}" data-note="${item.note}">
+            <div class="skill-name"><span class="tree-glyph">${childPrefix}${itemConnector}</span>${item.name}</div>
+            <div class="skill-bar" data-pct="${item.pct}">${buildDensityBar(0)}</div>
+            <div class="skill-pct">${item.pct}%</div>
+          </div>
+        `;
+      });
+    });
+
+    termBody.innerHTML = `
+      <div class="cmd-line">
+        <span class="prompt-prefix">$</span>
+        <span class="typed-text" id="section-typed"></span>
+      </div>
+
+      <div class="skills-tree reveal-item">${treeHtml}</div>
+
+      <div class="skill-inspector reveal-item" id="skill-inspector">
+        <span class="insp-tag">[INSPECT]</span>
+        <span id="skill-inspector-text">Hover any node in the tree to inspect specialization details.</span>
+      </div>
+    `;
+
+    runTypewriter(document.getElementById('section-typed'), 'tree ~/yanis/skills --ascii-density');
+    triggerStaggerReveal(termBody);
+    animateSkillBars(termBody);
+
+    const inspText = document.getElementById('skill-inspector-text');
+    termBody.querySelectorAll('.skill-row').forEach(row => {
+      row.addEventListener('mouseenter', () => {
+        inspText.textContent = `${row.dataset.skill} — ${row.dataset.note}`;
+      });
+    });
+  }
+
+  function renderContact(focusShell = false) {
+    termTitle.textContent = '~/yanis/contact.sh';
+    termFooterMeta.textContent = 'INTERACTIVE SHELL │ TYPE "help"';
+    statusCmdLive.textContent = './contact.sh --interactive';
+
+    termBody.innerHTML = `
+      <div class="cmd-line">
+        <span class="prompt-prefix">$</span>
+        <span class="typed-text" id="section-typed"></span>
+      </div>
+
+      <div class="contact-grid reveal-item">
+        <div class="contact-card">
+          <div>
+            <div class="c-label">┌─ GITHUB</div>
+            <div class="c-value">${CONFIG.githubLabel}</div>
+          </div>
+          <a class="c-action" href="${CONFIG.githubUrl}" target="_blank" rel="noopener noreferrer">[ OPEN ↗ ]</a>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="c-label">┌─ LINKEDIN</div>
+            <div class="c-value">${CONFIG.linkedinLabel}</div>
+          </div>
+          <a class="c-action" href="${CONFIG.linkedinUrl}" target="_blank" rel="noopener noreferrer">[ OPEN ↗ ]</a>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="c-label">┌─ DIRECT EMAIL</div>
+            <div class="c-value">${CONFIG.email}</div>
+          </div>
+          <button class="c-action" id="copy-email-btn">[ COPY EMAIL ]</button>
+        </div>
+      </div>
+
+      <div class="console-shell reveal-item">
+        <div class="console-bar">
+          <span>├─ MINI-CONSOLE // yanis.sh</span>
+          <div class="quick-cmds">
+            <button class="q-cmd" data-cmd="help">help</button>
+            <button class="q-cmd" data-cmd="whoami">whoami</button>
+            <button class="q-cmd" data-cmd="ls projects">ls projects</button>
+            <button class="q-cmd" data-cmd="contact">contact</button>
+            <button class="q-cmd" data-cmd="clear">clear</button>
+          </div>
+        </div>
+        <div class="console-output" id="console-output">
+          <div class="con-line bright">Yanis Terminal Shell v2.4 — Pure ASCII Edition</div>
+          <div class="con-line muted">Type 'help' or click a command above to explore.</div>
+        </div>
+        <div class="console-input-row">
+          <span class="console-prompt">yanis@portfolio:~$</span>
+          <input type="text" id="console-input" autocomplete="off" spellcheck="false" placeholder="type a command (e.g. help, whoami, ls projects, contact)...">
+        </div>
+      </div>
+    `;
+
+    runTypewriter(document.getElementById('section-typed'), './contact.sh --shell');
+    triggerStaggerReveal(termBody);
+
+    const copyBtn = document.getElementById('copy-email-btn');
+    copyBtn.addEventListener('click', () => {
+      copyText(CONFIG.email).then(() => {
+        copyBtn.textContent = '[ COPIED ✓ ]';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = '[ COPY EMAIL ]';
+          copyBtn.classList.remove('copied');
+        }, 1800);
+      });
+    });
+
+    const output = document.getElementById('console-output');
+    const input = document.getElementById('console-input');
+
+    function printLine(text, cls = '') {
+      const div = document.createElement('div');
+      div.className = `con-line ${cls}`.trim();
+      div.textContent = text;
+      output.appendChild(div);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function executeCommand(raw) {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      consoleHistory.unshift(cmd);
+      historyIdx = -1;
+
+      printLine(`yanis@portfolio:~$ ${cmd}`, 'cmd-echo');
+      const lower = cmd.toLowerCase();
+
+      if (lower === 'help' || lower === '?') {
+        printLine('┌─ AVAILABLE COMMANDS ───────────────────────────────┐', 'muted');
+        printLine('│  help          Show this command reference         │');
+        printLine('│  whoami        Display developer profile           │');
+        printLine('│  ls projects   List featured engineering builds    │');
+        printLine('│  contact       Show direct links & copy email      │');
+        printLine('│  skills        Print condensed skill density view  │');
+        printLine('│  crt           Toggle CRT scanline overlay         │');
+        printLine('│  clear         Clear terminal output               │');
+        printLine('│  exit          Return to hero artwork              │');
+        printLine('└────────────────────────────────────────────────────┘', 'muted');
+      } else if (lower === 'whoami') {
+        printLine(`${CONFIG.name} — ${CONFIG.role}`, 'bright');
+        printLine('Focus  : Full-stack systems, high-craft UIs & developer tooling.', 'muted');
+        printLine(`Base   : ${CONFIG.location} | Status: Open to select roles & collaborations.`, 'muted');
+      } else if (lower === 'ls projects' || lower === 'ls' || lower === 'ls -la' || lower === 'projects') {
+        printLine('total 4 featured repositories:', 'muted');
+        PROJECTS.forEach(p => {
+          printLine(`  ${p.id}  ${p.title.padEnd(15)} [${p.category.padEnd(10)}]  ${p.metric}`);
+        });
+      } else if (lower === 'contact') {
+        printLine(`  GitHub   : ${CONFIG.githubUrl}`);
+        printLine(`  LinkedIn : ${CONFIG.linkedinUrl}`);
+        printLine(`  Email    : ${CONFIG.email}  (copied to clipboard ✓)`, 'bright');
+        copyText(CONFIG.email);
+      } else if (lower === 'skills') {
+        SKILL_TREE.forEach(g => {
+          printLine(`  ${g.branch}`, 'bright');
+          g.items.forEach(it => {
+            const fill = '█'.repeat(Math.round(it.pct / 10));
+            const empty = '░'.repeat(10 - Math.round(it.pct / 10));
+            printLine(`    ├── ${it.name.padEnd(18)} [${fill}${empty}] ${it.pct}%`, 'muted');
+          });
+        });
+      } else if (lower === 'about') {
+        printLine('Yanis builds fast, minimalist software — from Rust/Go systems to 60fps web UIs.', 'muted');
+      } else if (lower === 'crt') {
+        const state = toggleCRT();
+        printLine(`CRT scanlines ${state ? 'ENABLED' : 'DISABLED'}.`, 'muted');
+      } else if (lower === 'date') {
+        printLine(new Date().toString(), 'muted');
+      } else if (lower === 'clear' || lower === 'cls') {
+        output.innerHTML = '';
+      } else if (lower === 'exit' || lower === 'home' || lower === 'quit') {
+        openSection('home');
+      } else {
+        printLine(`yanis.sh: command not found: ${cmd} — type 'help' for options.`, 'muted');
+      }
+    }
+
+    const KNOWN_CMDS = ['help', 'whoami', 'ls projects', 'contact', 'skills', 'about', 'crt', 'clear', 'exit'];
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        executeCommand(input.value);
+        input.value = '';
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (consoleHistory.length && historyIdx < consoleHistory.length - 1) {
+          historyIdx++;
+          input.value = consoleHistory[historyIdx];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (historyIdx > 0) {
+          historyIdx--;
+          input.value = consoleHistory[historyIdx];
+        } else {
+          historyIdx = -1;
+          input.value = '';
+        }
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const v = input.value.trim().toLowerCase();
+        if (!v) return;
+        const match = KNOWN_CMDS.find(c => c.startsWith(v));
+        if (match) input.value = match;
+      }
+    });
+
+    termBody.querySelectorAll('.q-cmd').forEach(btn => {
+      btn.addEventListener('click', () => {
+        executeCommand(btn.dataset.cmd);
+        input.focus();
+      });
+    });
+
+    if (focusShell) {
+      setTimeout(() => input.focus(), 140);
+    }
+  }
+
+  /* =========================================================================
+     NAVIGATION & MODAL STATE MACHINE
+     ========================================================================= */
+  const MODAL_ORDER = ['about', 'projects', 'skills', 'contact'];
+
+  function openSection(section, opts = {}) {
+    activeSection = section;
+    navBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.section === section));
+
+    if (section === 'home') {
+      modalBackdrop.classList.remove('open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+      body.classList.remove('modal-open');
+      statusCmdLive.textContent = 'idle';
+      if (typewriterTimer) clearInterval(typewriterTimer);
+      return;
+    }
+
+    modalBackdrop.classList.add('open');
+    modalBackdrop.setAttribute('aria-hidden', 'false');
+    body.classList.add('modal-open');
+    termBody.scrollTop = 0;
+
+    if (section === 'about') renderAbout();
+    else if (section === 'projects') renderProjects();
+    else if (section === 'skills') renderSkills();
+    else if (section === 'contact') renderContact(Boolean(opts.focusShell));
+  }
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => openSection(btn.dataset.section));
+  });
+
+  brandHome.addEventListener('click', (e) => {
+    e.preventDefault();
+    openSection('home');
+  });
+
+  termCloseBtn.addEventListener('click', () => openSection('home'));
+
+  modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) openSection('home');
+  });
+
+  statusPromptTrigger.addEventListener('click', () => {
+    openSection('contact', { focusShell: true });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const typing = document.activeElement && (
+      document.activeElement.tagName === 'INPUT' ||
+      document.activeElement.tagName === 'TEXTAREA'
+    );
+
+    if (e.key === 'Escape') {
+      if (activeSection !== 'home') {
+        e.preventDefault();
+        openSection('home');
+      }
+      return;
+    }
+
+    if (typing) return;
+
+    if (e.key === '1') openSection('home');
+    else if (e.key === '2') openSection('about');
+    else if (e.key === '3') openSection('projects');
+    else if (e.key === '4') openSection('skills');
+    else if (e.key === '5') openSection('contact');
+    else if (e.key.toLowerCase() === 't') {
+      e.preventDefault();
+      openSection('contact', { focusShell: true });
+    } else if (activeSection !== 'home' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      e.preventDefault();
+      const idx = MODAL_ORDER.indexOf(activeSection);
+      const next = e.key === 'ArrowRight'
+        ? (idx + 1) % MODAL_ORDER.length
+        : (idx - 1 + MODAL_ORDER.length) % MODAL_ORDER.length;
+      openSection(MODAL_ORDER[next]);
+    }
+  });
+})();
+</script>
+</body>
+</html>
